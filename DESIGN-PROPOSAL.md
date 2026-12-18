@@ -37,7 +37,7 @@ These references inform service hierarchy, editorial storytelling and client jou
 | Tailoring experience | Three expandable steps explain consultation, measurements and fitting. The accompanying photo changes as visitors explore. |
 | Fabric explorer | Five selectable fabric families show actual sample images, descriptions, sample codes and links to the live catalogue. Linen and shirt cloth give a starting point for warmer weather. |
 | Design studio | The existing 3D demonstration video and a direct entry to the live garment configurator. |
-| Collections and testimonials | Three client photographs open in a gallery with swipe and keyboard controls. Visitors can browse the original reviews at their own pace. |
+| Collections and testimonials | Three gallery photographs lead into six [Duy Nguyễn customer reviews](https://www.vestonduynguyen.com/khach-hang-danh-gia). Each 9:16 portrait opens the full photo. The side-by-side photo and review layout draws on [Hoàng Hà Mobile](https://hoanghamobile.com/). Visitors can swipe, use arrow keys or select a position directly. |
 | Showrooms | Choose Hà Nội or TP. Hồ Chí Minh, select one of the six addresses from the original homepage, see opening hours and map directions, and start a prefilled appointment request. |
 | Style journal | Selected original articles connect fashion education with real-life occasions and purchasing considerations. |
 | Appointment and footer | Booking details, telephone, Zalo, social channels, existing product/service links and privacy terms. A mobile action bar makes calling and booking accessible during browsing. |

@@ -16,8 +16,8 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="styles.css?v=3" />
-    <script defer src="app.js?v=3"></script>
+    <link rel="stylesheet" href="styles.css?v=4" />
+    <script defer src="app.js?v=4"></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main">Chuyển đến nội dung</a>
@@ -664,45 +664,241 @@
           </button>
         </div>
       </section>
-      <section class="reviews" aria-label="Khách hàng chia sẻ">
+      <section
+        class="reviews"
+        id="reviews"
+        aria-labelledby="footer-testimonial-title"
+      >
         <div class="shell reviews-inner">
-          <a
-            class="eyebrow"
-            href="https://www.vestonduynguyen.com/khach-hang-danh-gia"
-            >Khách hàng chia sẻ
-            <svg aria-hidden="true" class="icon icon-up-right">
-              <use href="#up-right" /></svg
-          ></a>
-          <div class="quote-panel" aria-live="polite">
-            <blockquote id="review-quote">
-              Chất lượng dịch vụ và sản phẩm tốt. Có dịch vụ may đo tận nơi rất
-              phù hợp với người bận rộn.
-            </blockquote>
-            <div class="quote-bottom">
-              <span id="review-author">Hoàng Anh Vũ</span>
-              <div class="carousel-controls">
-                <button
-                  type="button"
-                  class="round-button"
-                  data-review="-1"
-                  aria-label="Đánh giá trước"
-                >
-                  <svg aria-hidden="true" class="icon icon-arrow">
-                    <use href="#arrow" />
-                  </svg></button
-                ><span id="review-counter">1 / 3</span
-                ><button
-                  type="button"
-                  class="round-button"
-                  data-review="1"
-                  aria-label="Đánh giá tiếp theo"
-                >
-                  <svg aria-hidden="true" class="icon icon-arrow">
-                    <use href="#arrow" />
-                  </svg>
-                </button>
-              </div>
+          <div class="reviews-heading">
+            <h2 id="footer-testimonial-title">Khách hàng chia sẻ</h2>
+            <div class="review-controls">
+              <button
+                type="button"
+                class="round-button previous"
+                data-review="-1"
+                aria-label="Đánh giá trước"
+                aria-controls="review-list"
+              >
+                <svg aria-hidden="true" class="icon icon-arrow">
+                  <use href="#arrow" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                class="round-button"
+                data-review="1"
+                aria-label="Đánh giá tiếp theo"
+                aria-controls="review-list"
+              >
+                <svg aria-hidden="true" class="icon icon-arrow">
+                  <use href="#arrow" />
+                </svg>
+              </button>
             </div>
+          </div>
+          <div
+            class="review-list"
+            id="review-list"
+            role="group"
+            aria-roledescription="Băng chuyền"
+            aria-label="Đánh giá của khách hàng"
+            tabindex="0"
+          >
+            <article class="review-card">
+              <button
+                class="review-photo"
+                type="button"
+                aria-label="Xem ảnh đầy đủ của Hoàng Anh Vũ"
+                aria-haspopup="dialog"
+                data-full="assets/reviews/hoang-anh-vu-full.webp"
+              >
+                <img
+                  loading="lazy"
+                  src="assets/reviews/hoang-anh-vu.webp"
+                  alt="Hoàng Anh Vũ trong bộ vest xanh tại showroom"
+                  width="9"
+                  height="16"
+                />
+                <svg class="icon icon-up-right" aria-hidden="true">
+                  <use href="#up-right" />
+                </svg>
+              </button>
+              <div class="review-copy">
+                <h3>Hoàng Anh Vũ</h3>
+                <p>May đo tận nơi</p>
+                <blockquote>
+                  Chất lượng dịch vụ và sản phẩm tốt. Có dịch vụ may đo tận nơi
+                  rất phù hợp với người bận rộn.
+                </blockquote>
+              </div>
+            </article>
+            <article class="review-card">
+              <button
+                class="review-photo"
+                type="button"
+                aria-label="Xem ảnh đầy đủ của Ngọc Tài"
+                aria-haspopup="dialog"
+                data-full="assets/reviews/ngoc-tai-full.webp"
+              >
+                <img
+                  loading="lazy"
+                  src="assets/reviews/ngoc-tai.webp"
+                  alt="Ngọc Tài diện vest màu kem trong buổi tiệc"
+                  width="9"
+                  height="16"
+                />
+                <svg class="icon icon-up-right" aria-hidden="true">
+                  <use href="#up-right" />
+                </svg>
+              </button>
+              <div class="review-copy">
+                <h3>Ngọc Tài</h3>
+                <p>Đặt may trực tuyến</p>
+                <blockquote>
+                  Mình đặt may online theo số đo cũ nhưng sản phẩm vẫn rất vừa
+                  vặn. Hài lòng về phom dáng
+                </blockquote>
+              </div>
+            </article>
+            <article class="review-card">
+              <button
+                class="review-photo"
+                type="button"
+                aria-label="Xem ảnh đầy đủ của Tuấn Nam Vũ"
+                aria-haspopup="dialog"
+                data-full="assets/reviews/tuan-nam-vu-full.webp"
+              >
+                <img
+                  loading="lazy"
+                  src="assets/reviews/tuan-nam-vu.webp"
+                  alt="Tuấn Nam Vũ và cô dâu trước phông hoa trắng"
+                  width="9"
+                  height="16"
+                />
+                <svg class="icon icon-up-right" aria-hidden="true">
+                  <use href="#up-right" />
+                </svg>
+              </button>
+              <div class="review-copy">
+                <h3>Tuấn Nam Vũ</h3>
+                <p>Vest cưới</p>
+                <blockquote>
+                  Rất hài lòng về dịch vụ tư vấn. Hy vọng sẽ có dịp quay lại Hà
+                  Nội để may đo thêm
+                </blockquote>
+              </div>
+            </article>
+            <article class="review-card">
+              <button
+                class="review-photo"
+                type="button"
+                aria-label="Xem ảnh đầy đủ của Hoàng Đông Anh"
+                aria-haspopup="dialog"
+                data-full="assets/reviews/hoang-dong-anh-full.webp"
+              >
+                <img
+                  loading="lazy"
+                  src="assets/reviews/hoang-dong-anh.webp"
+                  alt="Hoàng Đông Anh trong bộ vest xanh đậm"
+                  width="9"
+                  height="16"
+                />
+                <svg class="icon icon-up-right" aria-hidden="true">
+                  <use href="#up-right" />
+                </svg>
+              </button>
+              <div class="review-copy">
+                <h3>Hoàng Đông Anh</h3>
+                <p>Vest nam</p>
+                <blockquote>
+                  Mình là đối tác và cũng là khách hàng của Dunnio, khá ưng ý về
+                  dịch vụ ở đây.
+                </blockquote>
+              </div>
+            </article>
+            <article class="review-card">
+              <button
+                class="review-photo"
+                type="button"
+                aria-label="Xem ảnh đầy đủ của Khiêm Nguyễn"
+                aria-haspopup="dialog"
+                data-full="assets/reviews/khiem-nguyen-full.webp"
+              >
+                <img
+                  loading="lazy"
+                  src="assets/reviews/khiem-nguyen.webp"
+                  alt="Gia đình Khiêm Nguyễn trong bộ ảnh kỷ niệm ngày cưới"
+                  width="9"
+                  height="16"
+                />
+                <svg class="icon icon-up-right" aria-hidden="true">
+                  <use href="#up-right" />
+                </svg>
+              </button>
+              <div class="review-copy">
+                <h3>Khiêm Nguyễn</h3>
+                <p>May đo gia đình</p>
+                <blockquote>
+                  Tôi đã may ở đây được 7 năm kể từ bộ vest mặc cưới. Lần này kỉ
+                  niệm ngày cưới, tôi đã may cả cho các bé nữa, rất hài lòng vì
+                  được tùy chỉnh thiết kế theo yêu cầu. Cảm ơn Dunnio!
+                </blockquote>
+              </div>
+            </article>
+            <article class="review-card">
+              <button
+                class="review-photo"
+                type="button"
+                aria-label="Xem ảnh đầy đủ của Hữu Tú"
+                aria-haspopup="dialog"
+                data-full="assets/reviews/huu-tu-full.webp"
+              >
+                <img
+                  loading="lazy"
+                  src="assets/reviews/huu-tu.webp"
+                  alt="Hữu Tú và cô dâu chụp ảnh cưới giữa hàng thông"
+                  width="9"
+                  height="16"
+                />
+                <svg class="icon icon-up-right" aria-hidden="true">
+                  <use href="#up-right" />
+                </svg>
+              </button>
+              <div class="review-copy">
+                <h3>Hữu Tú</h3>
+                <p>Vest cưới</p>
+                <blockquote>
+                  Mình được người quen giới thiệu may vest cưới tại đây, bộ vest
+                  khá đẹp. Nhân viên tư vấn rất có tâm
+                </blockquote>
+              </div>
+            </article>
+          </div>
+          <div class="reviews-footer">
+            <div
+              class="review-pages"
+              role="group"
+              aria-label="Chọn đánh giá"
+            ></div>
+            <span
+              class="sr-only"
+              id="review-status"
+              role="status"
+              aria-atomic="true"
+            ></span>
+            <a
+              class="text-link"
+              href="https://www.vestonduynguyen.com/khach-hang-danh-gia"
+              ><span
+                >Xem tất cả<span class="review-link-label">
+                  đánh giá</span
+                ></span
+              >
+              <svg aria-hidden="true" class="icon icon-up-right">
+                <use href="#up-right" />
+              </svg>
+            </a>
           </div>
         </div>
       </section>

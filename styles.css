@@ -257,8 +257,7 @@ h3 {
   background: var(--ink);
   color: white;
 }
-.previous .icon-arrow,
-[data-review="-1"] .icon-arrow {
+.previous .icon-arrow {
   transform: rotate(180deg);
 }
 /* Overlay navigation */
@@ -1001,44 +1000,152 @@ dialog::backdrop {
 .gallery-bar button {
   flex-shrink: 0;
 }
+/* Each portrait opens the full customer photograph. */
+.reviews {
+  background: var(--espresso);
+  color: var(--paper);
+}
 .reviews-inner {
-  text-align: center;
-  display: grid;
-  justify-items: center;
-  border-top: 1px solid var(--line);
-  padding-block: clamp(42px, 5.4vw, 92px);
-  border-bottom: 1px solid var(--line);
+  padding: clamp(48px, 5vw, 84px) 0 clamp(26px, 3vw, 52px);
 }
-.reviews .eyebrow {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  gap: 12px;
-}
-.quote-panel blockquote {
-  font-size: clamp(1.5rem, 2.3vw, 2.375rem);
-  line-height: 1.4;
-  margin: 22px auto 28px;
-  max-width: 41ch;
-  text-wrap: balance;
-}
-.quote-panel blockquote::before {
-  content: "“";
-}
-.quote-panel blockquote::after {
-  content: "”";
-}
-#review-author {
-  font-size: var(--control-size);
-  font-weight: 500;
-}
-.carousel-controls {
+.reviews-heading,
+.reviews-footer,
+.review-controls,
+.review-pages {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 22px;
-  margin: 26px auto 0;
-  font-size: 1rem;
+}
+.reviews-heading,
+.reviews-footer {
+  justify-content: space-between;
+  gap: 16px;
+}
+.reviews-heading {
+  margin-bottom: clamp(26px, 2.8vw, 44px);
+}
+.review-controls {
+  gap: 12px;
+}
+.review-controls button {
+  border-color: #faf9f68c;
+}
+.review-controls button:hover {
+  background: var(--paper);
+  color: var(--espresso);
+}
+.review-list {
+  --card-gap: clamp(16px, 1.8vw, 32px);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - var(--card-gap)) / 2);
+  gap: var(--card-gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.review-card {
+  scroll-snap-align: start;
+  display: grid;
+  grid-template-columns: 34% minmax(0, 1fr);
+  align-items: center;
+  background: var(--paper);
+  color: var(--ink);
+}
+.review-photo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.review-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s ease;
+}
+.review-photo:hover img {
+  transform: scale(1.04);
+}
+.review-photo:focus-visible {
+  outline-offset: -5px;
+}
+.review-photo .icon {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  padding: 9px;
+  background: #1c1612a6;
+  color: white;
+  border-radius: 50%;
+}
+.review-copy {
+  padding: 24px clamp(22px, 2.6vw, 52px);
+}
+.review-copy h3 {
+  font-size: clamp(1.5rem, 1.9vw, 2rem);
+}
+.review-copy p {
+  color: var(--taupe);
+  margin-top: 3px;
+  font-size: var(--control-size);
+}
+.review-copy blockquote {
+  margin-top: 22px;
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+  font-size: clamp(1.125rem, 1.5vw, 1.5rem);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.review-copy blockquote::before {
+  content: "“";
+  margin-right: -0.2em;
+}
+.review-copy blockquote::after {
+  content: "”";
+  margin-left: -0.2em;
+}
+.reviews-footer {
+  margin-top: 22px;
+}
+.review-pages button {
+  display: grid;
+  align-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0 2px;
+}
+.review-pages button::after {
+  content: "";
+  height: 2px;
+  background: #fff5;
+  transition: background-color 0.2s;
+}
+.review-pages button:hover::after,
+.review-pages button[aria-pressed="true"]::after {
+  background: var(--paper);
+}
+.review-pages button[aria-pressed="true"]::after {
+  height: 4px;
+}
+@media (max-width: 1099px) {
+  .review-list {
+    grid-auto-columns: 100%;
+  }
+  .review-card {
+    grid-template-columns: min(31%, 230px) minmax(0, 1fr);
+  }
+  .review-copy {
+    padding-inline: 5vw;
+  }
+  .review-copy blockquote {
+    font-size: clamp(1.125rem, 2.5vw, 1.5rem);
+  }
 }
 /* Locations and journal */
 .showroom-layout {
@@ -1655,11 +1762,47 @@ dialog::backdrop {
     height: calc(95dvh - 123px);
   }
   .reviews-inner {
-    padding-block: 38px;
+    padding: 36px 0 22px;
   }
-  .quote-panel blockquote {
-    font-size: 1.5rem;
-    margin-top: 14px;
+  .reviews-heading h2 {
+    font-size: clamp(1.625rem, 7.5vw, 2.25rem);
+  }
+  .reviews-heading {
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+  .review-controls {
+    gap: 8px;
+  }
+  .review-card {
+    grid-template-columns: 37% minmax(0, 1fr);
+  }
+  .review-copy {
+    padding: 18px;
+  }
+  .review-copy h3 {
+    font-size: 1.375rem;
+  }
+  .review-copy p {
+    font-size: 1rem;
+  }
+  .review-copy blockquote {
+    margin-top: 12px;
+    padding-top: 12px;
+    font-size: 1.0625rem;
+  }
+  .review-photo .icon {
+    right: 7px;
+    bottom: 7px;
+  }
+  .reviews-footer {
+    margin-top: 10px;
+  }
+  .reviews-footer .text-link {
+    gap: 9px;
+  }
+  .review-pages button {
+    width: clamp(24px, 7vw, 44px);
   }
   .showroom-photo {
     min-height: 0;
@@ -1737,6 +1880,30 @@ dialog::backdrop {
     grid-template-columns: 1fr;
   }
 }
+@media (max-width: 500px) {
+  .review-card {
+    display: flow-root;
+    align-self: center;
+    padding: 16px;
+  }
+  .review-photo {
+    float: left;
+    width: 40%;
+    margin-right: 16px;
+  }
+  .review-copy {
+    padding: 0;
+  }
+  .review-copy p {
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 12px;
+  }
+  .review-copy blockquote {
+    border: 0;
+    padding: 0;
+  }
+}
 @media (max-width: 700px) and (max-height: 680px) {
   .hero-content .eyebrow {
     display: none;
@@ -1750,6 +1917,18 @@ dialog::backdrop {
   }
 }
 @media (max-width: 370px) {
+  .review-link-label {
+    display: none;
+  }
+  .reviews-footer {
+    gap: 6px;
+  }
+  .review-card {
+    padding: 12px;
+  }
+  .review-photo {
+    margin-right: 12px;
+  }
   .header-start,
   .header-actions {
     margin-inline: -6px;

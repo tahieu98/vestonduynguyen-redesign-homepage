@@ -277,34 +277,90 @@ swatches.forEach((button) =>
   }),
 );
 
-const reviews = [
-  {
-    name: "Hoàng Anh Vũ",
-    quote:
-      "Chất lượng dịch vụ và sản phẩm tốt. Có dịch vụ may đo tận nơi rất phù hợp với người bận rộn.",
-  },
-  {
-    name: "Tuấn Nam Vũ",
-    quote:
-      "Rất hài lòng về dịch vụ tư vấn. Hy vọng sẽ có dịp quay lại Hà Nội để may đo thêm",
-  },
-  {
-    name: "Khiêm Nguyễn",
-    quote:
-      "Tôi đã may ở đây được 7 năm kể từ bộ vest mặc cưới. Lần này kỉ niệm ngày cưới, tôi đã may cả cho các bé nữa, rất hài lòng vì được tùy chỉnh thiết kế theo yêu cầu. Cảm ơn Dunnio!",
-  },
-];
+const reviewList = $("#review-list");
+const reviewCards = $$(".review-card", reviewList);
+const reviewPages = $(".review-pages");
+const reviewStatus = $("#review-status");
 let reviewIndex = 0;
+let reviewStride;
+let visibleReviews;
+
+function showReview(index) {
+  const count = reviewPages.childElementCount;
+  reviewIndex = (index + count) % count;
+  reviewList.scrollTo({ left: reviewIndex * reviewStride });
+}
+
+function syncReviewPosition() {
+  const pages = [...reviewPages.children];
+  const offset = Math.round(reviewList.scrollLeft / reviewStride);
+  const current = Math.max(0, Math.min(offset, pages.length - 1));
+  if (!("onscrollend" in reviewList)) reviewIndex = current;
+  if (pages[current].getAttribute("aria-pressed") === "true") return;
+  selectButton(pages[current], pages);
+  const names = reviewCards
+    .slice(current, current + visibleReviews)
+    .map((card) => $("h3", card).textContent);
+  reviewStatus.textContent = "Đánh giá của " + names.join(" và ");
+}
+
+function layoutReviews() {
+  reviewStride =
+    reviewCards[0].getBoundingClientRect().width +
+    parseFloat(getComputedStyle(reviewList).columnGap);
+  if (!reviewStride || !reviewList.clientWidth) return;
+  visibleReviews = Math.round(reviewList.clientWidth / reviewStride);
+  const count = reviewCards.length - visibleReviews + 1;
+  if (reviewPages.childElementCount !== count) {
+    reviewPages.replaceChildren(
+      ...reviewCards.slice(0, count).map((card, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.setAttribute("aria-controls", reviewList.id);
+        button.setAttribute(
+          "aria-label",
+          "Xem đánh giá từ " + $("h3", card).textContent,
+        );
+        button.addEventListener("click", () => showReview(index));
+        return button;
+      }),
+    );
+  }
+  reviewIndex = Math.min(reviewIndex, count - 1);
+  reviewList.scrollTo({
+    left: reviewIndex * reviewStride,
+    behavior: "instant",
+  });
+  syncReviewPosition();
+}
+
 $$("[data-review]").forEach((button) =>
   button.addEventListener("click", () => {
-    reviewIndex =
-      (reviewIndex + Number(button.dataset.review) + reviews.length) %
-      reviews.length;
-    $("#review-quote").textContent = reviews[reviewIndex].quote;
-    $("#review-author").textContent = reviews[reviewIndex].name;
-    $("#review-counter").textContent = `${reviewIndex + 1} / ${reviews.length}`;
+    showReview(reviewIndex + Number(button.dataset.review));
   }),
 );
+reviewList.addEventListener("scroll", syncReviewPosition);
+reviewList.addEventListener("scrollend", () => {
+  reviewIndex = Math.round(reviewList.scrollLeft / reviewStride);
+});
+$(".reviews").addEventListener("keydown", (event) => {
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+  event.preventDefault();
+  const step = event.key === "ArrowLeft" ? -1 : 1;
+  if (event.target.matches(".review-photo")) {
+    const current = reviewCards.indexOf(event.target.closest(".review-card"));
+    const next = (current + step + reviewCards.length) % reviewCards.length;
+    $(".review-photo", reviewCards[next]).focus();
+    return;
+  }
+  showReview(reviewIndex + step);
+  if (reviewPages.contains(event.target)) {
+    reviewPages.children[reviewIndex].focus({ preventScroll: true });
+  }
+});
+layoutReviews();
+new ResizeObserver(layoutReviews).observe(reviewList);
 
 const locations = {
   hanoi: [
@@ -500,23 +556,27 @@ $$("[data-search]").forEach((button) =>
   }),
 );
 const gallery = $("#gallery-dialog");
-const galleryItems = $$("[data-gallery]");
+let galleryItems;
 const galleryPhoto = $("img", gallery);
 let photoIndex = 0;
 
 function displayPhoto(index) {
   photoIndex = (index + galleryItems.length) % galleryItems.length;
-  const original = $("img", galleryItems[photoIndex]);
-  galleryPhoto.src = original.src;
+  const trigger = galleryItems[photoIndex];
+  const original = $("img", trigger);
+  galleryPhoto.src = trigger.dataset.full || original.src;
   galleryPhoto.alt = original.alt;
   $("#photo-caption").textContent = original.alt;
 }
-galleryItems.forEach((button, i) =>
-  button.addEventListener("click", () => {
-    displayPhoto(i);
-    gallery.showModal();
-  }),
-);
+for (const photos of [$$("[data-gallery]"), $$(".review-photo")]) {
+  photos.forEach((button, i) =>
+    button.addEventListener("click", () => {
+      galleryItems = photos;
+      displayPhoto(i);
+      gallery.showModal();
+    }),
+  );
+}
 $$("[data-photo]").forEach((button) =>
   button.addEventListener("click", () =>
     displayPhoto(photoIndex + Number(button.dataset.photo)),
