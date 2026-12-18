@@ -11,7 +11,7 @@ Open XAMPP Manager (manager-osx), select **Manage Servers**, and start Apache We
 - `index.html` — complete semantic homepage, mobile and desktop navigation and dialogs.
 - `styles.css` — visual system, responsive layout and reduced-motion support.
 - `app.js` — a three-slide campaign, menu drawer, occasion filters, tailoring steps, swatches, swipeable gallery, reviews, location selection, local search suggestions and appointment flow.
-- `assets/` — local WebP images, logo, demo video and Vietnamese-capable fonts. The Cormorant Garamond license is in `assets/cormorant/OFL.txt`.
+- `assets/` — local WebP images, logo, demo video and fonts. The homepage uses [Afacad](https://github.com/google/fonts/tree/main/ofl/afacad), served locally as a variable WOFF2 font with its license in `assets/afacad/OFL.txt`.
 - `DESIGN-PROPOSAL.md` — luxury tailoring website research, design decisions and implementation notes.
 
 ## Preview behavior

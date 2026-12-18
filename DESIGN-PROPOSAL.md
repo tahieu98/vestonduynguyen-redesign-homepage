@@ -24,7 +24,7 @@ These references inform service hierarchy, editorial storytelling and client jou
 ## Visual direction
 
 - Ivory (`#FAF9F6`), ink (`#211D19`) and espresso (`#2B211B`) complement the warm light and brown pinstripes of the opening image.
-- Cormorant Garamond in roman and italic sets the Vietnamese headlines. Montserrat carries the navigation, captions and forms. The page loads both families locally.
+- The homepage follows [Dunnio Tailor’s typography](https://dunniotailor.com/) with locally hosted Afacad. At the default browser text size, body copy is 18px and most controls are 17–18px. Upright headings leave room for Vietnamese tone marks. The opening line, “Vest may đo cho quý ông Việt,” identifies both the service and the audience.
 - Seven concept photographs cover the three campaign slides, three collection portraits and the cutting table. They illustrate styling ideas. Customer portraits, reviews, fabric reference numbers and showrooms use the brand’s own material. The journal includes the [Triệu Việt Vương article photograph](https://www.vestonduynguyen.com/tin-tuc/kham-pha-dien-mao-cua-chi-nhanh-moi-104-trieu-viet-vuong).
 - The header overlays the opening photograph and switches to ivory while scrolling. Visitors can use arrows, direct slide controls or a swipe. The campaign stays on the chosen image and respects reduced-motion preferences.
 

@@ -82,22 +82,27 @@ function enableSwiping(area, change) {
 }
 const slides = [
   {
-    line: "Nghệ thuật",
-    italic: "may đo",
-    action: "Khám phá bộ sưu tập",
+    line: $("#hero-heading span:first-child").textContent,
+    secondLine: $("#hero-heading span:last-child").textContent,
+    description: $(".campaign-description").textContent.trim(),
+    action: $(".campaign-link span").textContent,
     link: "#collections",
     filter: "all",
   },
   {
     line: "Dấu ấn",
-    italic: "ngày cưới",
+    secondLine: "ngày cưới",
+    description:
+      "Chọn phom vest, màu vải và kiểu ve áo hài hòa với váy cưới và không gian buổi lễ.",
     action: "Khám phá vest cưới",
     link: "#collections",
     filter: "wedding",
   },
   {
     line: "Linen",
-    italic: "mùa hạ",
+    secondLine: "mùa hạ",
+    description:
+      "Khám phá chất linen nhẹ, thoáng và cách phối sơ mi với quần âu cho những ngày nắng.",
     action: "Khám phá chất liệu",
     link: "#fabrics",
   },
@@ -117,8 +122,9 @@ function showSlide(index) {
   });
   selectButton(slideButtons[slideIndex], slideButtons);
   $("#slide-number").textContent = String(slideIndex + 1).padStart(2, "0");
-  $("#hero-heading span").textContent = current.line;
-  $("#hero-heading em").textContent = current.italic;
+  $("#hero-heading span:first-child").textContent = current.line;
+  $("#hero-heading span:last-child").textContent = current.secondLine;
+  $(".campaign-description").textContent = current.description;
   $("span", campaignLink).textContent = current.action;
   campaignLink.href = current.link;
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {

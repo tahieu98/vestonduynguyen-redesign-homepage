@@ -1,20 +1,7 @@
-@import url("assets/cormorant/display.css");
 @font-face {
-  font-family: Montserrat;
-  src: url("assets/Montserrat-Regular.ttf") format("truetype");
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: Montserrat;
-  src: url("assets/Montserrat-Medium.ttf") format("truetype");
-  font-weight: 500;
-  font-display: swap;
-}
-@font-face {
-  font-family: Montserrat;
-  src: url("assets/Montserrat-SemiBold.ttf") format("truetype");
-  font-weight: 600 800;
+  font-family: Afacad;
+  src: url("assets/afacad/Afacad-Variable.woff2") format("woff2");
+  font-weight: 400 700;
   font-display: swap;
 }
 
@@ -26,8 +13,10 @@
   --line: #d8d3cc;
   --taupe: #6b5949;
   --espresso: #2b211b;
-  --serif: "Cormorant Garamond", "Times New Roman", serif;
-  --sans: Montserrat, Arial, sans-serif;
+  --sans: Afacad, "Segoe UI", Arial, sans-serif;
+  --body-size: 1.125rem;
+  --control-size: 1.0625rem;
+  --caption-size: 0.9375rem;
   --gutter: clamp(24px, 4.2vw, 96px);
   --header-height: clamp(82px, 6.6vw, 108px);
   --shell: 1640px;
@@ -43,7 +32,7 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font: 400 15px/1.7 var(--sans);
+  font: 400 var(--body-size)/1.55 var(--sans);
   -webkit-font-smoothing: antialiased;
 }
 body:has(dialog[open]) {
@@ -137,15 +126,19 @@ blockquote {
 h1,
 h2,
 h3 {
-  font: 400 1em/1.06 var(--serif);
-  letter-spacing: -0.032em;
+  font-weight: 500;
+  line-height: 1.16;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 h2 {
-  font-size: clamp(44px, 5vw, 82px);
+  font-size: clamp(2.25rem, 3.6vw, 4rem);
 }
 h3 {
-  font-size: clamp(27px, 2.65vw, 43px);
+  font-size: clamp(1.375rem, 1.9vw, 2rem);
+  font-weight: 600;
+  line-height: 1.28;
+  letter-spacing: normal;
 }
 .eyebrow,
 .button,
@@ -161,15 +154,16 @@ h3 {
 .mobile-cta,
 .drawer-links,
 .drawer-top {
-  text-transform: uppercase;
-  font-size: 11px;
-  letter-spacing: 0.115em;
-  line-height: 1.45;
-  font-weight: 600;
+  font-size: var(--control-size);
+  line-height: 1.4;
+  font-weight: 500;
 }
 .eyebrow {
   color: var(--taupe);
-  letter-spacing: 0.2em;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
 }
 .button,
 .text-link,
@@ -195,7 +189,8 @@ h3 {
   padding: 14px 26px;
   border: 1px solid transparent;
   text-align: center;
-  letter-spacing: 0.095em;
+  font-size: var(--body-size);
+  font-weight: 600;
 }
 .button-dark {
   color: white;
@@ -314,11 +309,8 @@ h3 {
   gap: clamp(4px, 0.7vw, 16px);
 }
 .header-start button,
-.menu-close,
-.header-book {
-  font-weight: 500;
-  letter-spacing: 0.11em;
-  font-size: 12px;
+.menu-close {
+  font-size: var(--body-size);
 }
 .menu-toggle .icon {
   width: 25px;
@@ -333,7 +325,6 @@ h3 {
   gap: 12px;
   padding: 0 19px;
   margin-left: 14px;
-  font-size: 11px;
   font-weight: 600;
 }
 .header-book .icon {
@@ -412,8 +403,9 @@ dialog::backdrop {
   margin-block: auto;
 }
 .main-nav a {
-  font: 400 clamp(31px, 5.1svh, 48px)/1.2 var(--serif);
-  letter-spacing: -0.03em;
+  font-size: clamp(1.625rem, 4svh, 2.25rem);
+  font-weight: 500;
+  line-height: 1.3;
   transition:
     transform 0.2s,
     color 0.2s;
@@ -422,7 +414,6 @@ dialog::backdrop {
 .main-nav a:hover {
   transform: translateX(6px);
   color: var(--taupe);
-  font-style: italic;
 }
 .drawer-links {
   display: grid;
@@ -430,7 +421,6 @@ dialog::backdrop {
   gap: 0 18px;
   border-top: 1px solid var(--line);
   padding: 14px 0 20px;
-  letter-spacing: 0.055em;
 }
 .drawer-links a {
   display: flex;
@@ -491,7 +481,7 @@ dialog::backdrop {
       transparent 74%,
       rgba(15, 10, 8, 0.61)
     ),
-    linear-gradient(90deg, rgba(19, 13, 9, 0.24), transparent 64%);
+    linear-gradient(90deg, rgba(19, 13, 9, 0.32), transparent 64%);
 }
 .hero-content {
   padding: calc(var(--header-height) + 36px) var(--inset) 100px;
@@ -501,11 +491,9 @@ dialog::backdrop {
   display: flex;
   align-items: center;
   gap: 18px;
-  margin: 0 0 23px 5px;
+  margin: 0 0 1.25rem;
   color: white;
-  letter-spacing: 0.3em;
-  font-weight: 500;
-  font-size: clamp(11px, 0.87vw, 15px);
+  letter-spacing: 0.18em;
 }
 .hero-content .eyebrow::before {
   content: "";
@@ -514,23 +502,24 @@ dialog::backdrop {
   background: currentColor;
 }
 .hero h1 {
-  font-size: clamp(80px, min(9.25vw, 15.5svh), 180px);
-  line-height: 0.94;
+  font-size: clamp(3.125rem, min(5.65vw, 10svh), 6.5rem);
+  font-weight: 600;
+  line-height: 1.09;
   color: var(--paper);
-  letter-spacing: -0.036em;
-  margin-left: -0.02em;
+  letter-spacing: -0.015em;
 }
-.hero h1 span,
-.hero h1 em {
+.hero h1 span {
   display: block;
 }
-.hero h1 em {
-  font-size: 1.09em;
-  line-height: 1.01;
-  letter-spacing: -0.036em;
+.campaign-description {
+  max-width: min(40vw, 28rem);
+  margin-top: 1.25rem;
+  font-size: 1.25rem;
+  line-height: 1.45;
+  text-wrap: balance;
 }
 .campaign-link {
-  margin: clamp(38px, 5.4vh, 68px) 0 0 6px;
+  margin-top: clamp(26px, 4vh, 48px);
   min-height: 55px;
   padding-inline: 26px;
   gap: 32px;
@@ -555,7 +544,7 @@ dialog::backdrop {
   gap: 19px;
   font-weight: 500;
   letter-spacing: 0.08em;
-  font-size: 13px;
+  font-size: var(--control-size);
   font-variant-numeric: tabular-nums;
 }
 .slide-picker > span:last-child {
@@ -584,8 +573,7 @@ dialog::backdrop {
   gap: 6px;
   min-height: 44px;
   font-weight: 500;
-  letter-spacing: 0.18em;
-  font-size: 10px;
+  font-size: var(--caption-size);
 }
 .scroll-link .icon {
   transform: rotate(90deg);
@@ -638,7 +626,6 @@ dialog::backdrop {
 .city-tab {
   position: relative;
   min-height: 44px;
-  letter-spacing: 0.09em;
   font-weight: 500;
   color: var(--muted);
 }
@@ -730,7 +717,7 @@ dialog::backdrop {
   padding: 5vw;
 }
 .focused-look .card-caption h3 {
-  font-size: clamp(38px, 4vw, 68px);
+  font-size: clamp(2rem, 3vw, 3.5rem);
   margin-top: 0;
 }
 .focused-look .card-caption h3 .icon {
@@ -750,7 +737,6 @@ dialog::backdrop {
   margin-top: 38px;
   padding-top: 20px;
   font-weight: 500;
-  letter-spacing: 0.05em;
 }
 .additional-links > a:not(.text-link) {
   min-height: 44px;
@@ -807,10 +793,10 @@ dialog::backdrop {
   margin-bottom: 25px;
 }
 .tailoring-copy h2 {
-  font-size: clamp(50px, 5.5vw, 95px);
+  font-size: clamp(2.5rem, 4.2vw, 4.75rem);
 }
-.tailoring-copy em,
-.appointment-band em {
+.tailoring-copy h2 span,
+.appointment-band h2 span {
   color: #e3cdb6;
 }
 .process-list {
@@ -826,12 +812,13 @@ dialog::backdrop {
   border-bottom: 1px solid #ffffff4a;
   gap: 22px;
   min-height: 65px;
-  font-size: 15px;
+  font-size: 1.25rem;
+  font-weight: 500;
 }
 .process-step span:first-child {
   color: #d4c3b2;
   font-variant-numeric: tabular-nums;
-  font-size: 11px;
+  font-size: var(--caption-size);
   width: 18px;
 }
 .process-step span:last-child {
@@ -844,8 +831,7 @@ dialog::backdrop {
 .process-detail {
   padding: 0 30px 23px 40px;
   color: #d8d0ca;
-  line-height: 1.8;
-  font-size: 14px;
+  line-height: 1.55;
   border-bottom: 1px solid #ffffff4a;
 }
 .fabric-explorer {
@@ -869,7 +855,7 @@ dialog::backdrop {
   bottom: 24px;
   left: 24px;
   background: var(--paper);
-  font-size: 11px;
+  font-size: var(--caption-size);
   letter-spacing: 0.12em;
   font-weight: 500;
   padding: 9px 17px;
@@ -880,7 +866,8 @@ dialog::backdrop {
 }
 .fabric-content h3,
 .branch-info h3 {
-  font-size: clamp(39px, 3.85vw, 66px);
+  font-size: clamp(1.875rem, 2.8vw, 3.25rem);
+  font-weight: 500;
 }
 #fabric-description,
 .design-copy > p:not(.eyebrow),
@@ -892,8 +879,7 @@ dialog::backdrop {
 .fabric-tags {
   display: flex;
   color: var(--muted);
-  font-size: 13px;
-  font-style: italic;
+  font-size: var(--control-size);
   gap: 12px;
 }
 .fabric-tags span + span::before {
@@ -902,9 +888,8 @@ dialog::backdrop {
 }
 .swatch-label,
 .showroom-card label {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  font-size: 1rem;
+  font-weight: 500;
 }
 .swatch-label {
   margin: 28px 0 12px;
@@ -912,13 +897,15 @@ dialog::backdrop {
 .swatches {
   display: flex;
   gap: clamp(8px, 1.15vw, 25px);
+  max-width: 100%;
+  flex-wrap: wrap;
   margin-bottom: 28px;
 }
 .swatch {
   display: grid;
   justify-items: center;
   gap: 10px;
-  font-size: 11px;
+  font-size: var(--caption-size);
   min-width: 44px;
 }
 .swatch img {
@@ -1009,7 +996,7 @@ dialog::backdrop {
   min-height: 85px;
   padding: 14px 24px;
   text-align: center;
-  font-size: 13px;
+  font-size: var(--control-size);
 }
 .gallery-bar button {
   flex-shrink: 0;
@@ -1029,10 +1016,10 @@ dialog::backdrop {
   gap: 12px;
 }
 .quote-panel blockquote {
-  font: italic 400 clamp(31px, 3.15vw, 55px)/1.22 var(--serif);
+  font-size: clamp(1.5rem, 2.3vw, 2.375rem);
+  line-height: 1.4;
   margin: 22px auto 28px;
   max-width: 41ch;
-  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 .quote-panel blockquote::before {
@@ -1042,7 +1029,7 @@ dialog::backdrop {
   content: "”";
 }
 #review-author {
-  font-size: 14px;
+  font-size: var(--control-size);
   font-weight: 500;
 }
 .carousel-controls {
@@ -1051,7 +1038,7 @@ dialog::backdrop {
   justify-content: center;
   gap: 22px;
   margin: 26px auto 0;
-  font-size: 12px;
+  font-size: 1rem;
 }
 /* Locations and journal */
 .showroom-layout {
@@ -1097,8 +1084,7 @@ dialog::backdrop {
   margin: 22px 0 12px;
 }
 .journal-grid h3 {
-  font-size: clamp(27px, 2.35vw, 42px);
-  line-height: 1.12;
+  font-size: clamp(1.375rem, 1.8vw, 1.875rem);
 }
 .journal-grid article:first-child img {
   object-position: right 5%;
@@ -1130,15 +1116,14 @@ dialog::backdrop {
   gap: 10px;
 }
 .footer-grid h3 {
-  font: 600 12px/1.5 var(--sans);
-  text-transform: uppercase;
-  letter-spacing: 0.105em;
+  font-size: 1.25rem;
   margin-bottom: 14px;
 }
 .footer-grid a:not(.brand),
 .footer-brand p {
-  font-size: 13px;
+  font-size: var(--control-size);
   color: var(--muted);
+  overflow-wrap: anywhere;
 }
 .footer-grid a:hover {
   text-decoration: underline;
@@ -1149,8 +1134,8 @@ dialog::backdrop {
   margin: 22px 0;
 }
 .footer-brand .brand span {
-  letter-spacing: 0.33em;
-  font-size: 10px;
+  letter-spacing: 0.2em;
+  font-size: 0.875rem;
 }
 .social-links {
   display: flex;
@@ -1162,7 +1147,7 @@ dialog::backdrop {
   justify-content: space-between;
   gap: 16px;
   border-top: 1px solid var(--line);
-  font-size: 11px;
+  font-size: var(--caption-size);
   color: var(--muted);
   padding-top: 22px;
 }
@@ -1190,14 +1175,14 @@ dialog::backdrop {
   right: 11px;
 }
 .modal h2 {
-  font-size: 43px;
+  font-size: 2.25rem;
   margin-right: 35px;
 }
 .modal .eyebrow {
   margin-bottom: 10px;
 }
 .modal-intro {
-  font-size: 13px;
+  font-size: var(--control-size);
   color: var(--muted);
   margin: 12px 0 23px;
 }
@@ -1216,8 +1201,8 @@ dialog::backdrop {
   min-width: 0;
   flex-direction: column;
   gap: 6px;
-  font-size: 12px;
-  font-weight: 600;
+  font-size: 1rem;
+  font-weight: 500;
   color: var(--ink);
 }
 .modal input,
@@ -1230,7 +1215,7 @@ dialog::backdrop {
   border-radius: 0;
   padding: 10px 11px;
   color: var(--ink);
-  font-size: 13px;
+  font-size: var(--control-size);
 }
 .modal textarea {
   resize: vertical;
@@ -1240,7 +1225,7 @@ dialog::backdrop {
   margin-top: 4px;
 }
 .local-note {
-  font-size: 11px;
+  font-size: var(--caption-size);
   color: var(--muted);
   line-height: 1.5;
   text-align: center;
@@ -1257,7 +1242,7 @@ dialog::backdrop {
   align-self: center;
 }
 .booking-result p {
-  font-size: 14px;
+  font-size: var(--control-size);
   color: var(--muted);
 }
 .search-modal .modal-inner {
@@ -1289,7 +1274,7 @@ dialog::backdrop {
 .search-results li {
   padding: 10px 0;
   border-bottom: 1px solid var(--line);
-  font-size: 13px;
+  font-size: var(--control-size);
 }
 .search-results a {
   display: flex;
@@ -1297,7 +1282,7 @@ dialog::backdrop {
   gap: 10px;
 }
 .search-results a:hover {
-  color: var(--gold);
+  color: var(--taupe);
 }
 
 @media (max-width: 1100px) {
@@ -1307,7 +1292,6 @@ dialog::backdrop {
   .header-book {
     padding: 0 13px;
     margin-left: 5px;
-    font-size: 10px;
   }
   .tailoring-copy,
   .fabric-content,
@@ -1316,10 +1300,6 @@ dialog::backdrop {
   }
   .additional-links {
     gap: 12px 20px;
-  }
-  .additional-links,
-  .additional-links .text-link {
-    font-size: 10px;
   }
   .swatches {
     gap: 10px;
@@ -1364,7 +1344,7 @@ dialog::backdrop {
     --inset: 6vw;
   }
   .hero h1 {
-    font-size: 10vw;
+    font-size: 6.2vw;
   }
   .section {
     padding-block: 64px;
@@ -1374,9 +1354,6 @@ dialog::backdrop {
   }
   .filters {
     gap: 16px;
-  }
-  .filter {
-    font-size: 10px;
   }
   .card-caption h3 .icon {
     width: 15px;
@@ -1390,15 +1367,13 @@ dialog::backdrop {
   }
   .process-step {
     gap: 12px;
-    font-size: 13px;
     min-height: 55px;
   }
   .process-detail {
-    font-size: 13px;
     padding: 0 0 20px 30px;
   }
   .tailoring h2 {
-    font-size: 46px;
+    font-size: 2.25rem;
   }
   .fabric-content,
   .showroom-card {
@@ -1406,9 +1381,6 @@ dialog::backdrop {
   }
   .swatches {
     gap: 6px;
-  }
-  .swatch {
-    font-size: 10px;
   }
   .design-inner {
     gap: 35px;
@@ -1447,17 +1419,20 @@ dialog::backdrop {
   }
   .campaign-photos::after {
     background:
-      linear-gradient(180deg, #100c09a3, transparent 23%, transparent 70%, #100c099c),
-      linear-gradient(90deg, #130e0b99 0%, #130e0b55 43%, transparent 68%);
+      linear-gradient(
+        180deg,
+        #100c09a3,
+        transparent 23%,
+        transparent 70%,
+        #100c099c
+      ),
+      linear-gradient(90deg, #130e0b99 0%, #130e0b88 43%, transparent 68%);
   }
 }
 @media (max-width: 700px) {
   :root {
     --gutter: 5vw;
     --header-height: 68px;
-  }
-  body {
-    font-size: 16px;
   }
   html:has(.mobile-cta:not([hidden])) {
     scroll-padding-bottom: 68px;
@@ -1484,7 +1459,6 @@ dialog::backdrop {
   }
   .drawer-links {
     gap: 0 9px;
-    font-size: 10px;
   }
   .hero {
     min-height: max(515px, 100svh);
@@ -1504,29 +1478,32 @@ dialog::backdrop {
       180deg,
       #120c08ac,
       transparent 19%,
-      transparent 30%,
-      rgb(15 9 6 / 0.52) 62%,
-      rgb(15 9 6 / 0.63)
+      transparent 29%,
+      rgb(15 9 6 / 0.63) 60%,
+      rgb(15 9 6 / 0.72)
     );
   }
   .hero-content {
-    padding: min(180px, 31svh) var(--inset) clamp(92px, 15svh, 164px);
+    padding: min(160px, 29svh) var(--inset) clamp(84px, 13svh, 138px);
   }
   .hero-content .eyebrow {
-    font-size: 10px;
-    margin: 0 0 15px 2px;
+    margin: 0 0 12px;
     gap: 14px;
   }
   .hero-content .eyebrow::before {
     width: 32px;
   }
   .hero h1 {
-    font-size: clamp(54px, min(16.4vw, 10.5svh), 94px);
+    font-size: clamp(2.25rem, min(11.4vw, 7.6svh), 3.75rem);
+  }
+  .campaign-description {
+    font-size: var(--body-size);
+    max-width: 24rem;
+    margin-top: 0.875rem;
   }
   .campaign-link {
-    margin: 30px 0 0 2px;
+    margin-top: 22px;
     min-height: 49px;
-    font-size: 10px;
     gap: 22px;
     padding: 12px 20px;
   }
@@ -1537,7 +1514,7 @@ dialog::backdrop {
     grid-template-columns: 1fr auto;
   }
   .slide-picker {
-    font-size: 11px;
+    font-size: var(--caption-size);
     gap: 10px;
   }
   .segments button {
@@ -1560,7 +1537,7 @@ dialog::backdrop {
     padding-block: 52px;
   }
   h2 {
-    font-size: clamp(39px, 10.5vw, 54px);
+    font-size: clamp(2rem, 8.6vw, 2.625rem);
   }
   .section-heading {
     align-items: flex-start;
@@ -1573,13 +1550,8 @@ dialog::backdrop {
   }
   .filters {
     width: 100%;
-    gap: 6px 12px;
+    gap: 6px 10px;
     justify-content: space-between;
-  }
-  .filter,
-  .city-tab {
-    font-size: 10px;
-    letter-spacing: 0.05em;
   }
   .collection-grid,
   .journal-grid,
@@ -1600,14 +1572,14 @@ dialog::backdrop {
     aspect-ratio: 4/5;
   }
   .card-caption h3 {
-    font-size: 31px;
+    font-size: 1.625rem;
     margin-top: 14px;
   }
   .focused-look .card-caption {
     padding: 27px 21px;
   }
   .focused-look .card-caption h3 {
-    font-size: 32px;
+    font-size: 1.75rem;
   }
   .focused-look p {
     margin: 16px 0;
@@ -1632,10 +1604,6 @@ dialog::backdrop {
   }
   .process-step {
     min-height: 58px;
-    font-size: 14px;
-  }
-  .process-detail {
-    font-size: 15px;
   }
   .fabric-large {
     min-height: 0;
@@ -1651,16 +1619,12 @@ dialog::backdrop {
   }
   .fabric-content h3,
   .branch-info h3 {
-    font-size: 37px;
+    font-size: 1.875rem;
   }
   .swatches {
     width: 100%;
     justify-content: space-between;
     gap: 5px;
-  }
-  .swatch {
-    letter-spacing: -0.035em;
-    font-size: 10px;
   }
   .swatch img {
     width: clamp(43px, 12vw, 78px);
@@ -1683,7 +1647,7 @@ dialog::backdrop {
     grid-column: 1/-1;
   }
   .gallery-bar {
-    font-size: 12px;
+    font-size: 1rem;
     padding-inline: 12px;
     gap: 12px;
   }
@@ -1694,7 +1658,7 @@ dialog::backdrop {
     padding-block: 38px;
   }
   .quote-panel blockquote {
-    font-size: 29px;
+    font-size: 1.5rem;
     margin-top: 14px;
   }
   .showroom-photo {
@@ -1708,7 +1672,7 @@ dialog::backdrop {
     padding-top: 0;
   }
   .journal h3 {
-    font-size: 29px;
+    font-size: 1.5rem;
   }
   .journal-grid .eyebrow {
     margin: 16px 0 7px;
@@ -1748,7 +1712,6 @@ dialog::backdrop {
     background: var(--paper);
     padding-bottom: env(safe-area-inset-bottom);
     border-top: 1px solid var(--line);
-    font-size: 10px;
   }
   .mobile-cta > * {
     display: flex;
@@ -1768,15 +1731,22 @@ dialog::backdrop {
     padding: 40px 20px 26px;
   }
   .modal h2 {
-    font-size: 35px;
+    font-size: 1.875rem;
   }
   .form-grid {
     grid-template-columns: 1fr;
   }
-  .modal input,
-  .modal textarea,
-  .modal select {
-    font-size: 16px;
+}
+@media (max-width: 700px) and (max-height: 680px) {
+  .hero-content .eyebrow {
+    display: none;
+  }
+  .campaign-description {
+    margin-top: 10px;
+    font-size: 1.0625rem;
+  }
+  .campaign-link {
+    margin-top: 16px;
   }
 }
 @media (max-width: 370px) {
@@ -1790,15 +1760,11 @@ dialog::backdrop {
   .header-book {
     min-width: 40px;
   }
-  .filter {
-    font-size: 9px;
-  }
   .swatch {
     min-width: 38px;
-    font-size: 9px;
+    font-size: 0.875rem;
   }
   .button {
-    font-size: 10px;
     gap: 17px;
   }
 }
@@ -1810,16 +1776,22 @@ dialog::backdrop {
     min-height: max(360px, 100svh);
   }
   .hero-content {
-    padding-block: 74px 70px;
+    padding-block: 65px 62px;
   }
   .hero h1 {
-    font-size: min(10vw, 14svh);
+    font-size: min(6vw, 11svh);
+  }
+  .campaign-description {
+    font-size: 1rem;
+    line-height: 1.3;
+    max-width: 46vw;
+    margin-top: 8px;
   }
   .hero-content .eyebrow {
     margin-bottom: 10px;
   }
   .campaign-link {
-    margin-top: 20px;
+    margin-top: 12px;
     min-height: 44px;
   }
   .campaign-bar {
