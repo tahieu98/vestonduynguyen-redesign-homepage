@@ -1,606 +1,332 @@
-const official = "https://www.vestonduynguyen.com";
-const $ = (selector, container = document) => container.querySelector(selector);
-const $$ = (selector, container = document) => [
-  ...container.querySelectorAll(selector),
-];
+(() => {
+  'use strict';
 
-function selectButton(button, group, attribute = "aria-pressed") {
-  group.forEach((item) => {
-    const selected = item === button;
-    item.classList.toggle("is-selected", selected);
-    item.setAttribute(attribute, String(selected));
-  });
-}
+  const one = (selector, root = document) => root.querySelector(selector);
+  const all = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+  const params = new URLSearchParams(location.search);
+  const products = window.dunnioProducts || [];
+  const byId = new Map(products.map(item => [item.id, item]));
 
-const menuToggle = $(".menu-toggle");
-const navigation = $("#navigation");
-const header = $(".site-header");
-const mobileContact = $(".mobile-cta");
-const hero = $(".hero");
+  // Keep existing links to the old homepage search usable.
+  if (document.body.classList.contains('home') && params.get('s')) {
+    const results = new URL(one('#finder form').action);
+    results.searchParams.set('s', params.get('s'));
+    location.replace(results.href);
+    return;
+  }
 
-function updateHeader() {
-  header.classList.toggle("is-solid", window.scrollY > 50);
-  mobileContact.hidden =
-    window.scrollY < hero.offsetHeight - header.offsetHeight;
-}
-window.addEventListener("scroll", updateHeader, { passive: true });
-window.addEventListener("resize", updateHeader);
-updateHeader();
+  const notice = one('.notice');
+  let timeout;
+  function notify(message) {
+    clearTimeout(timeout);
+    notice.hidden = false;
+    notice.textContent = message;
+    timeout = setTimeout(() => { notice.hidden = true; }, 2600);
+  }
 
-menuToggle.addEventListener("click", () => {
-  navigation.showModal();
-  menuToggle.setAttribute("aria-expanded", "true");
-});
-navigation.addEventListener("close", () =>
-  menuToggle.setAttribute("aria-expanded", "false"),
-);
-$$("a", navigation).forEach((link) =>
-  link.addEventListener("click", () => navigation.close()),
-);
-
-const collectionFilters = $$(".filter");
-function filterLooks(filter) {
-  const selected = collectionFilters.find(
-    (item) => item.dataset.filter === filter,
-  );
-  selectButton(selected, collectionFilters);
-  $("#collection-grid").classList.toggle("focused-look", filter !== "all");
-  $$(".collection-card").forEach((card) => {
-    card.hidden = filter !== "all" && card.dataset.category !== filter;
-  });
-}
-collectionFilters.forEach((button) =>
-  button.addEventListener("click", () => filterLooks(button.dataset.filter)),
-);
-
-function enableSwiping(area, change) {
-  let start;
-  area.addEventListener(
-    "touchstart",
-    (event) => {
-      start = event.touches.length === 1 ? event.touches[0] : null;
-    },
-    { passive: true },
-  );
-  area.addEventListener(
-    "touchend",
-    (event) => {
-      if (!start) return;
-      const end = event.changedTouches[0];
-      const distance = end.clientX - start.clientX;
-      const vertical = end.clientY - start.clientY;
-      if (
-        Math.abs(distance) > 48 &&
-        Math.abs(distance) > Math.abs(vertical) * 1.5
-      ) {
-        change(distance < 0 ? 1 : -1);
+  function enableNavigation() {
+    const mast = one('.mast');
+    const progress = one('.progress');
+    const article = one('.reader');
+    function onScroll() {
+      mast.classList.toggle('scrolled', scrollY > 48);
+      if (progress && article) {
+        const end = article.getBoundingClientRect().bottom + scrollY - innerHeight;
+        progress.style.transform = 'scaleX(' + Math.min(1, scrollY / Math.max(1, end)) + ')';
       }
-      start = null;
-    },
-    { passive: true },
-  );
-}
-const slides = [
-  {
-    line: $("#hero-heading span:first-child").textContent,
-    secondLine: $("#hero-heading span:last-child").textContent,
-    description: $(".campaign-description").textContent.trim(),
-    action: $(".campaign-link span").textContent,
-    link: "#collections",
-    filter: "all",
-  },
-  {
-    line: "Dấu ấn",
-    secondLine: "ngày cưới",
-    description:
-      "Chọn phom vest, màu vải và kiểu ve áo hài hòa với váy cưới và không gian buổi lễ.",
-    action: "Khám phá vest cưới",
-    link: "#collections",
-    filter: "wedding",
-  },
-  {
-    line: "Linen",
-    secondLine: "mùa hạ",
-    description:
-      "Khám phá chất linen nhẹ, thoáng và cách phối sơ mi với quần âu cho những ngày nắng.",
-    action: "Khám phá chất liệu",
-    link: "#fabrics",
-  },
-];
-const campaignPhotos = $$(".campaign-photos img");
-const slideButtons = $$(".segments button");
-const campaignLink = $(".campaign-link");
-let slideIndex = 0;
-
-function showSlide(index) {
-  if (index === slideIndex) return;
-  slideIndex = (index + slides.length) % slides.length;
-  const current = slides[slideIndex];
-  campaignPhotos.forEach((photo, i) => {
-    photo.classList.toggle("is-current", i === slideIndex);
-    photo.setAttribute("aria-hidden", String(i !== slideIndex));
-  });
-  selectButton(slideButtons[slideIndex], slideButtons);
-  $("#slide-number").textContent = String(slideIndex + 1).padStart(2, "0");
-  $("#hero-heading span:first-child").textContent = current.line;
-  $("#hero-heading span:last-child").textContent = current.secondLine;
-  $(".campaign-description").textContent = current.description;
-  $("span", campaignLink).textContent = current.action;
-  campaignLink.href = current.link;
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    $(".hero-content").animate(
-      [
-        { opacity: 0, transform: "translateY(9px)" },
-        { opacity: 1, transform: "translateY(0)" },
-      ],
-      { duration: 450, easing: "ease-out" },
-    );
-  }
-}
-function changeSlide(direction) {
-  showSlide(slideIndex + direction);
-}
-slideButtons.forEach((button, i) =>
-  button.addEventListener("click", () => showSlide(i)),
-);
-$$("[data-slide]").forEach((button) =>
-  button.addEventListener("click", () =>
-    changeSlide(Number(button.dataset.slide)),
-  ),
-);
-enableSwiping(hero, changeSlide);
-document.addEventListener("keydown", (event) => {
-  if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-  if (event.altKey || event.ctrlKey || event.metaKey) return;
-  const readingHero =
-    event.target === document.body && window.scrollY < hero.offsetHeight / 2;
-  if (hero.contains(event.target) || readingHero) {
-    changeSlide(event.key === "ArrowLeft" ? -1 : 1);
-  }
-});
-campaignLink.addEventListener("click", () => {
-  const current = slides[slideIndex];
-  if (current.filter) filterLooks(current.filter);
-  else $('[data-fabric="linen"]').click();
-});
-const processes = [
-  {
-    image: "cutting.webp",
-    alt: $("#process-image").alt,
-    detail: $("#process-detail").textContent.trim(),
-  },
-  {
-    image: "measure.webp",
-    alt: "Khách hàng thử độ vừa vặn của tay áo vest",
-    detail:
-      "Người thợ ghi lại số đo, độ xuôi của vai và tư thế tự nhiên để xác định chiều dài áo, độ ôm ở eo và khoảng cử động ở lưng.",
-  },
-  {
-    image: "finish.webp",
-    alt: "Khách hàng Duy Nguyễn trong những bộ vest đã hoàn thiện",
-    detail:
-      "Trong buổi thử, bạn hãy ngồi xuống, bước đi và cử động tay. Người thợ sẽ chỉnh lại những chỗ còn căng hoặc thừa vải trước khi hoàn thiện.",
-  },
-];
-
-const processSteps = $$(".process-step");
-const processDetail = $("#process-detail");
-processSteps.forEach((button) =>
-  button.addEventListener("click", () => {
-    const process = processes[Number(button.dataset.step)];
-    const collapse = button.getAttribute("aria-expanded") === "true";
-    processDetail.hidden = collapse;
-    selectButton(collapse ? null : button, processSteps, "aria-expanded");
-    processSteps.forEach(
-      (step) =>
-        (step.lastElementChild.textContent =
-          step === button && !collapse ? "−" : "+"),
-    );
-    button.after(processDetail);
-    processDetail.textContent = process.detail;
-    $("#process-image").src = `assets/${process.image}`;
-    $("#process-image").alt = process.alt;
-  }),
-);
-
-const fabricOptions = {
-  wool: {
-    name: "Tuytsi / Wool",
-    image: "wool.webp",
-    code: "ICONIC · 132505",
-    alt: "Mẫu vải wool blend Iconic 132505",
-    detail:
-      "Bề mặt thanh lịch, giữ phom tốt, thích hợp cho bộ vest công sở và những dịp trang trọng.",
-    tags: ["Công sở", "Trang trọng"],
-    link: "/vai-phu-kien-vai/tuytsi-wool",
-  },
-  linen: {
-    name: "Wool / Linen",
-    image: "linen.webp",
-    code: "MEDICI · 6102101",
-    alt: "Mẫu vải wool linen blend Medici xanh lá 6102101",
-    detail:
-      "Những bề mặt mộc mạc và sắc màu nhẹ nhàng gợi cảm giác thoáng đãng cho trang phục mùa hè.",
-    tags: ["Mùa hè", "Thường ngày"],
-    link: "/vai-phu-kien-vai/linen",
-  },
-  bamboo: {
-    name: "Vải sợi tre",
-    image: "bamboo.webp",
-    code: "SP3004-2",
-    alt: "Mẫu vải sơ mi sợi tre màu xanh SP3004-2",
-    detail:
-      "Chất liệu sơ mi mang cảm giác nhẹ nhàng, phù hợp để phối cùng quần âu trong những ngày làm việc.",
-    tags: ["Sơ mi", "Mặc hàng ngày"],
-    link: "/vai-phu-kien-vai/vai-so-mi",
-  },
-  denim: {
-    name: "Kaki / Denim",
-    image: "denim.webp",
-    code: "NHC32",
-    alt: "Mẫu vải denim màu đen đậm NHC32",
-    detail:
-      "Bề mặt chắc chắn, dễ kết hợp với những lựa chọn may đo mang tinh thần smart casual.",
-    tags: ["Smart casual", "Quần nam"],
-    link: "/vai-phu-kien-vai/kaki-denim",
-  },
-  tweed: {
-    name: "Dạ / Tweed",
-    image: "tweed.webp",
-    code: "NHD71",
-    alt: "Mẫu vải dạ ép đen trắng xương cá NHD71",
-    detail:
-      "Kết cấu nổi bật và sắc độ cổ điển, tạo điểm nhấn cho áo khoác hay trang phục vào những ngày se lạnh.",
-    tags: ["Mùa lạnh", "Áo khoác"],
-    link: "/vai-phu-kien-vai/datweed",
-  },
-};
-const swatches = $$(".swatch");
-swatches.forEach((button) =>
-  button.addEventListener("click", () => {
-    selectButton(button, swatches);
-    const fabric = fabricOptions[button.dataset.fabric];
-    const image = $("#fabric-image");
-    image.src = `assets/${fabric.image}`;
-    image.alt = fabric.alt;
-    $("#fabric-code").textContent = fabric.code;
-    $("#fabric-name").textContent = fabric.name;
-    $("#fabric-description").textContent = fabric.detail;
-    $("#fabric-tags").replaceChildren(
-      ...fabric.tags.map((tag) => {
-        const span = document.createElement("span");
-        span.textContent = tag;
-        return span;
-      }),
-    );
-    $("#fabric-link").href = official + fabric.link;
-  }),
-);
-
-const reviewList = $("#review-list");
-const reviewCards = $$(".review-card", reviewList);
-const reviewPages = $(".review-pages");
-const reviewStatus = $("#review-status");
-let reviewIndex = 0;
-let reviewStride;
-let visibleReviews;
-
-function showReview(index) {
-  const count = reviewPages.childElementCount;
-  reviewIndex = (index + count) % count;
-  reviewList.scrollTo({ left: reviewIndex * reviewStride });
-}
-
-function syncReviewPosition() {
-  const pages = [...reviewPages.children];
-  const offset = Math.round(reviewList.scrollLeft / reviewStride);
-  const current = Math.max(0, Math.min(offset, pages.length - 1));
-  if (!("onscrollend" in reviewList)) reviewIndex = current;
-  if (pages[current].getAttribute("aria-pressed") === "true") return;
-  selectButton(pages[current], pages);
-  const names = reviewCards
-    .slice(current, current + visibleReviews)
-    .map((card) => $("h3", card).textContent);
-  reviewStatus.textContent = "Đánh giá của " + names.join(" và ");
-}
-
-function layoutReviews() {
-  reviewStride =
-    reviewCards[0].getBoundingClientRect().width +
-    parseFloat(getComputedStyle(reviewList).columnGap);
-  if (!reviewStride || !reviewList.clientWidth) return;
-  visibleReviews = Math.round(reviewList.clientWidth / reviewStride);
-  const count = reviewCards.length - visibleReviews + 1;
-  if (reviewPages.childElementCount !== count) {
-    reviewPages.replaceChildren(
-      ...reviewCards.slice(0, count).map((card, index) => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.setAttribute("aria-controls", reviewList.id);
-        button.setAttribute(
-          "aria-label",
-          "Xem đánh giá từ " + $("h3", card).textContent,
-        );
-        button.addEventListener("click", () => showReview(index));
-        return button;
-      }),
-    );
-  }
-  reviewIndex = Math.min(reviewIndex, count - 1);
-  reviewList.scrollTo({
-    left: reviewIndex * reviewStride,
-    behavior: "instant",
-  });
-  syncReviewPosition();
-}
-
-$$("[data-review]").forEach((button) =>
-  button.addEventListener("click", () => {
-    showReview(reviewIndex + Number(button.dataset.review));
-  }),
-);
-reviewList.addEventListener("scroll", syncReviewPosition);
-reviewList.addEventListener("scrollend", () => {
-  reviewIndex = Math.round(reviewList.scrollLeft / reviewStride);
-});
-$(".reviews").addEventListener("keydown", (event) => {
-  if (event.altKey || event.ctrlKey || event.metaKey) return;
-  if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-  event.preventDefault();
-  const step = event.key === "ArrowLeft" ? -1 : 1;
-  if (event.target.matches(".review-photo")) {
-    const current = reviewCards.indexOf(event.target.closest(".review-card"));
-    const next = (current + step + reviewCards.length) % reviewCards.length;
-    $(".review-photo", reviewCards[next]).focus();
-    return;
-  }
-  showReview(reviewIndex + step);
-  if (reviewPages.contains(event.target)) {
-    reviewPages.children[reviewIndex].focus({ preventScroll: true });
-  }
-});
-layoutReviews();
-new ResizeObserver(layoutReviews).observe(reviewList);
-
-const locations = {
-  hanoi: [
-    {
-      name: "483 Nguyễn Khang",
-      address: "Cầu Giấy, Hà Nội",
-      hours: "09:00 – 19:00",
-      image: "studio.webp",
-    },
-    {
-      name: "224A Lê Duẩn",
-      address: "Văn Miếu, Hà Nội",
-      hours: "11:00 – 19:00",
-      image: "studio-le-duan.webp",
-    },
-    {
-      name: "488 Nguyễn Trãi",
-      address: "Thanh Xuân, Hà Nội",
-      hours: "10:00 – 20:00",
-      image: "studio-nguyen-trai.webp",
-    },
-    {
-      name: "161 Trần Đăng Ninh",
-      address: "Cầu Giấy, Hà Nội",
-      hours: "10:00 – 20:00",
-      image: "studio-tran-dang-ninh.webp",
-    },
-    {
-      name: "139 Nghi Tàm",
-      address: "Tây Hồ, Hà Nội",
-      hours: "10:00 – 20:00",
-      image: "studio-nghi-tam.webp",
-    },
-  ],
-  hcm: [
-    {
-      name: "236 Hồ Văn Huê",
-      address: "Phú Nhuận, TP. Hồ Chí Minh",
-      hours: "10:00 – 20:00 (nghỉ thứ Ba)",
-      image: "studio-hcm.webp",
-    },
-  ],
-};
-const cityTabs = $$(".city-tab");
-const branchSelect = $("#branch-select");
-const bookingBranch = $("#booking-branch");
-const branchValue = (location) => `${location.name}, ${location.address}`;
-let selectedCity = "hanoi";
-let selectedBranch = locations.hanoi[0];
-bookingBranch.add(new Option("Chọn sau", "Chọn sau"));
-Object.values(locations)
-  .flat()
-  .forEach((location) =>
-    bookingBranch.add(new Option(branchValue(location), branchValue(location))),
-  );
-function updateBranch() {
-  selectedBranch = locations[selectedCity][Number(branchSelect.value)];
-  $("#branch-name").textContent = selectedBranch.name;
-  $("#branch-address").textContent = selectedBranch.address;
-  $("#branch-hours").textContent = selectedBranch.hours;
-  $("#branch-map").href =
-    `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(branchValue(selectedBranch))}`;
-  const showroomImage = $("#showroom-image");
-  showroomImage.src = `assets/${selectedBranch.image}`;
-  showroomImage.alt = `Showroom Dunnio Tailor tại ${selectedBranch.name}`;
-}
-function showCity(city) {
-  selectedCity = city;
-  branchSelect.replaceChildren(
-    ...locations[city].map(
-      (location, index) => new Option(location.name, String(index)),
-    ),
-  );
-  updateBranch();
-}
-cityTabs.forEach((button) =>
-  button.addEventListener("click", () => {
-    selectButton(button, cityTabs);
-    showCity(button.dataset.city);
-  }),
-);
-branchSelect.addEventListener("change", updateBranch);
-showCity("hanoi");
-
-const bookingDialog = $("#booking-dialog");
-const bookingForm = $("#booking-form");
-const bookingResult = $("#booking-result");
-const bookingDate = $("#booking-date");
-function setEarliestDate() {
-  const today = new Date();
-  bookingDate.min = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
-}
-function editBooking() {
-  bookingForm.hidden = false;
-  bookingResult.hidden = true;
-}
-$$("[data-book]").forEach((button) =>
-  button.addEventListener("click", () => {
-    if (navigation.open) navigation.close();
-    editBooking();
-    if (button.hasAttribute("data-current-branch"))
-      bookingBranch.value = branchValue(selectedBranch);
-    setEarliestDate();
-    bookingDialog.showModal();
-  }),
-);
-bookingForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-  if (!bookingForm.reportValidity()) return;
-  const data = new FormData(bookingForm);
-  const message = [
-    "Xin chào Dunnio Tailor, tôi muốn đặt lịch tư vấn may đo.",
-    `Họ tên: ${data.get("name")}`,
-    `Số điện thoại: ${data.get("phone")}`,
-    `Dịch vụ: ${data.get("service")}`,
-    `Showroom: ${data.get("branch")}`,
-    `Ngày dự kiến: ${data.get("date") || "Trao đổi sau"}`,
-    `Lời nhắn: ${data.get("message") || ""}`,
-  ].join("\n");
-  $("#booking-email").href =
-    `mailto:Dunniotailor@gmail.com?subject=${encodeURIComponent("Đặt lịch tư vấn may đo")}&body=${encodeURIComponent(message)}`;
-  bookingForm.hidden = true;
-  bookingResult.hidden = false;
-  $("#booking-email").focus();
-});
-$("#edit-booking").addEventListener("click", () => {
-  editBooking();
-  bookingForm.elements.name.focus();
-});
-
-const searchItems = [
-  ["Vest nam / Vest công sở", "/san-pham-may-do/vest-nam"],
-  ["Vest cưới & tuxedo", "/san-pham-may-do/vest-cuoi"],
-  ["Sơ mi nam", "/san-pham-may-do/so-mi-nam"],
-  ["Quần âu nam", "/san-pham-may-do/quan-nam"],
-  ["Áo polo & thun", "/san-pham-may-do/ao-polothun"],
-  ["Áo khoác ngoài", "/san-pham-may-do/ao-khoac-ngoai"],
-  ["Tuytsi / Wool", "/vai-phu-kien-vai/tuytsi-wool"],
-  ["Vải linen", "/vai-phu-kien-vai/linen"],
-  ["Vải sơ mi sợi tre", "/vai-phu-kien-vai/vai-so-mi"],
-  ["Thiết kế vest 3D", "/man/custom-suits/configure/style"],
-  ["May đồng phục", "/dong-phuc"],
-  ["Hệ thống cửa hàng", "/lien-he/he-thong-cua-hang-may-do"],
-  ["Báo giá dịch vụ may đo", "/bao-gia-dich-vu-may-do"],
-  ["Bộ sưu tập", "/bo-suu-tap"],
-  ["Khuyến mãi & ưu đãi", "/su-kien"],
-];
-const searchDialog = $("#search-dialog");
-const searchInput = $("#search-input");
-const searchResults = $("#search-results");
-const normalize = (value) =>
-  value
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/đ/g, "d");
-function renderSearch() {
-  const words = normalize(searchInput.value.trim())
-    .split(/\s+/)
-    .filter(Boolean);
-  const results = searchItems
-    .filter(([name]) => words.every((word) => normalize(name).includes(word)))
-    .slice(0, 7);
-  if (!results.length) {
-    const item = document.createElement("li");
-    item.textContent =
-      "Không có gợi ý phù hợp. Bạn có thể tìm trên website chính thức.";
-    searchResults.replaceChildren(item);
-    return;
-  }
-  searchResults.replaceChildren(
-    ...results.map(([name, path]) => {
-      const item = document.createElement("li");
-      const link = document.createElement("a");
-      link.href = official + path;
-      link.textContent = name;
-      const arrow = document.createElement("span");
-      arrow.textContent = "↗";
-      arrow.setAttribute("aria-hidden", "true");
-      link.append(arrow);
-      item.append(link);
-      return item;
-    }),
-  );
-}
-searchInput.addEventListener("input", renderSearch);
-$$("[data-search]").forEach((button) =>
-  button.addEventListener("click", () => {
-    if (navigation.open) navigation.close();
-    renderSearch();
-    searchDialog.showModal();
-    searchInput.focus();
-  }),
-);
-const gallery = $("#gallery-dialog");
-let galleryItems;
-const galleryPhoto = $("img", gallery);
-let photoIndex = 0;
-
-function displayPhoto(index) {
-  photoIndex = (index + galleryItems.length) % galleryItems.length;
-  const trigger = galleryItems[photoIndex];
-  const original = $("img", trigger);
-  galleryPhoto.src = trigger.dataset.full || original.src;
-  galleryPhoto.alt = original.alt;
-  $("#photo-caption").textContent = original.alt;
-}
-for (const photos of [$$("[data-gallery]"), $$(".review-photo")]) {
-  photos.forEach((button, i) =>
-    button.addEventListener("click", () => {
-      galleryItems = photos;
-      displayPhoto(i);
-      gallery.showModal();
-    }),
-  );
-}
-$$("[data-photo]").forEach((button) =>
-  button.addEventListener("click", () =>
-    displayPhoto(photoIndex + Number(button.dataset.photo)),
-  ),
-);
-gallery.addEventListener("keydown", (event) => {
-  if (event.key === "ArrowLeft") displayPhoto(photoIndex - 1);
-  if (event.key === "ArrowRight") displayPhoto(photoIndex + 1);
-});
-enableSwiping(galleryPhoto, (direction) =>
-  displayPhoto(photoIndex + direction),
-);
-
-$$("[data-close]").forEach((button) =>
-  button.addEventListener("click", () => button.closest("dialog").close()),
-);
-$$("dialog").forEach((dialog) => {
-  dialog.addEventListener("click", (event) => {
-    if (event.target === dialog) dialog.close();
-  });
-  dialog.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      event.preventDefault();
-      dialog.close();
     }
-  });
-});
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    all('[data-open]').forEach(button => {
+      button.addEventListener('click', () => document.getElementById(button.dataset.open).showModal());
+    });
+    all('[data-close]').forEach(button => {
+      button.addEventListener('click', () => button.closest('dialog').close());
+    });
+    all('dialog').forEach(dialog => {
+      dialog.addEventListener('click', event => {
+        if (event.target === dialog) dialog.close();
+      });
+    });
+    all('[data-book]').forEach(button => {
+      button.addEventListener('click', () => { location.href = document.body.dataset.visit; });
+    });
+    all('[data-photo-src]').forEach(button => {
+      button.addEventListener('click', () => {
+        all('.enlarge img, #zoom img').forEach(image => {
+          image.removeAttribute('srcset');
+          image.src = button.dataset.photoSrc;
+        });
+      });
+    });
+    const cities = all('[data-city]');
+    cities.forEach(button => {
+      button.addEventListener('click', () => {
+        cities.forEach(tab => tab.setAttribute('aria-pressed', String(tab === button)));
+        all('[data-region]').forEach(item => {
+          item.hidden = button.dataset.city !== 'all' && item.dataset.region !== button.dataset.city;
+        });
+      });
+    });
+    one('#copy')?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(location.href);
+        notify('Đã sao chép liên kết');
+      } catch {
+        window.prompt('Sao chép liên kết', location.href);
+      }
+    });
+  }
+
+  // Vietnamese queries may omit tone marks or punctuation in a product code.
+  function normalize(value) {
+    return value.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
+      .replace(/đ/g, 'd').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  }
+
+  function matcher(query) {
+    const term = normalize(query);
+    const words = term.split(' ');
+    const compact = term.replaceAll(' ', '');
+    return (text, code = '') => {
+      if (!term) return false;
+      const key = normalize(code).replaceAll(' ', '');
+      if (key && key.includes(compact)) return true;
+      const content = normalize(text + ' ' + code + ' ' + key);
+      return words.every(word => content.includes(word));
+    };
+  }
+
+  function enableCatalogue(form) {
+    const grid = one('#grid');
+    const cards = all('.piece', grid);
+    const order = one('#order');
+    const field = one('#query');
+    const filters = one('#filters');
+    const boxes = all('[name=color]', form);
+    const collator = new Intl.Collator('vi', { numeric: true, sensitivity: 'accent' });
+    boxes.forEach(box => { box.checked = params.getAll('color').includes(box.value); });
+    field.value = (params.get('q') || '').slice(0, field.maxLength);
+    if (['az', 'za'].includes(params.get('sap'))) order.value = params.get('sap');
+
+    function render() {
+      const colors = boxes.filter(box => box.checked).map(box => box.value);
+      const query = field.value.trim();
+      const matches = matcher(query);
+      const sorted = cards.slice();
+      if (order.value !== 'default') {
+        const direction = order.value === 'az' ? 1 : -1;
+        sorted.sort((a, b) => direction * collator.compare(a.dataset.title, b.dataset.title));
+      }
+      let total = 0;
+      for (const card of sorted) {
+        const { color, title } = card.dataset;
+        const [category, code] = all('.piece-data span', card);
+        const text = [title, category.textContent, color].join(' ');
+        card.hidden = (colors.length > 0 && !colors.includes(color))
+          || (query !== '' && !matches(text, code.textContent));
+        if (!card.hidden) total++;
+      }
+      grid.replaceChildren(...sorted);
+      const count = colors.length + Number(Boolean(query));
+      one('#filter-count').textContent = count ? '(' + count + ')' : '';
+      one('#amount').textContent = total + ' mẫu';
+      one('#empty').hidden = total > 0;
+      const url = new URL(location.href);
+      for (const key of ['color', 'q', 'sap']) url.searchParams.delete(key);
+      colors.forEach(color => url.searchParams.append('color', color));
+      if (query) url.searchParams.set('q', query);
+      if (order.value !== 'default') url.searchParams.set('sap', order.value);
+      if (url.href !== location.href) history.replaceState(null, '', url);
+    }
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      render();
+      filters.close();
+    });
+    form.addEventListener('reset', event => {
+      event.preventDefault();
+      boxes.forEach(box => { box.checked = false; });
+      field.value = '';
+      render();
+      filters.close();
+    });
+    one('[data-clear]').addEventListener('click', () => form.reset());
+    order.addEventListener('change', render);
+    filters.addEventListener('cancel', () => {
+      const applied = new URLSearchParams(location.search);
+      boxes.forEach(box => { box.checked = applied.getAll('color').includes(box.value); });
+      field.value = applied.get('q') || '';
+    });
+    render();
+    const current = one('.categories [aria-current]');
+    if (current) current.parentElement.scrollLeft = current.offsetLeft - current.parentElement.offsetLeft;
+  }
+
+  function makeCard(item) {
+    const template = one(item.id ? '#piece-template' : '#story-template');
+    const card = template.content.firstElementChild.cloneNode(true);
+    one('a', card).href = item.url;
+    one('h3', card).textContent = item.title;
+    const img = one('img', card);
+    img.sizes = '(max-width: 760px) 45vw, (max-width: 1100px) 30vw, 23vw';
+    Object.assign(img, item.image);
+    if (item.id) {
+      card.dataset.piece = item.id;
+      card.classList.toggle('cloth', item.fabric);
+      const [category, code] = all('.piece-data span', card);
+      category.textContent = item.category;
+      code.textContent = item.code;
+      const button = one('.save', card);
+      button.dataset.save = item.id;
+      button.setAttribute('aria-label', 'Lưu mẫu ' + item.title);
+    } else {
+      one('.piece-data', card).textContent = item.label;
+    }
+    return card;
+  }
+
+  function showSearch() {
+    const query = (params.get('s') || params.get('q') || '').trim().slice(0, 140);
+    all('.finder input').forEach(input => { input.value = query; });
+    if (!query) return;
+    document.title = 'Tìm kiếm “' + query + '” – Dunnio Tailor';
+    const matches = matcher(query);
+    const pieces = products.filter(item => matches(
+      [item.title, item.category, item.color, item.fabric ? 'vải' : 'trang phục'].join(' '), item.code
+    ));
+    const pages = window.dunnioPages.filter(page => matches([page.title, page.label, page.text].join(' ')));
+    function showGroup(selector, records) {
+      const section = one(selector);
+      section.hidden = records.length === 0;
+      one('.pieces, .stories', section).replaceChildren(...records.map(makeCard));
+    }
+    showGroup('#product-results', pieces);
+    showGroup('#page-results', pages);
+    const total = pieces.length + pages.length;
+    one('#no-matches').hidden = total > 0;
+    one('#search-status').textContent = total + ' kết quả cho “' + query + '”';
+  }
+
+
+  function enableSavedProducts() {
+    const key = 'dunnio.saved';
+    const list = one('#saved');
+    const count = one('[data-count]');
+    let saved = [];
+
+    function sync() {
+      try {
+        const ids = JSON.parse(localStorage.getItem(key) || '[]');
+        saved = Array.from(new Set(ids.map(String))).filter(id =>
+          /^\d+$/.test(id) && (!byId.size || byId.has(id))
+        ).slice(0, 100);
+      } catch {
+        saved = [];
+      }
+      render();
+    }
+
+    function render() {
+      if (list) {
+        const selected = saved.map(id => byId.get(id)).filter(Boolean);
+        list.replaceChildren(...selected.map(makeCard));
+        one('#none-saved').hidden = selected.length > 0;
+        const book = one('#book-saved');
+        book.hidden = selected.length === 0;
+        book.href = document.body.dataset.visit + '?mau=' + selected.map(item => item.id).join(',');
+      }
+      all('[data-save]').forEach(button => {
+        const active = saved.includes(button.dataset.save);
+        button.setAttribute('aria-pressed', String(active));
+        button.title = active ? 'Bỏ lưu' : 'Lưu mẫu';
+      });
+      count.hidden = saved.length === 0;
+      count.textContent = saved.length;
+      one('.saved-link').setAttribute('aria-label', 'Mẫu đã lưu (' + saved.length + ')');
+    }
+
+    document.addEventListener('click', event => {
+      const button = event.target.closest('[data-save]');
+      if (!button) return;
+      const id = button.dataset.save;
+      const index = saved.indexOf(id);
+      const removing = index !== -1;
+      const next = removing ? saved.filter(value => value !== id) : [id, ...saved];
+      try {
+        localStorage.setItem(key, JSON.stringify(next));
+      } catch {
+        notify('Vui lòng bật lưu trữ trong trình duyệt để lưu mẫu.');
+        return;
+      }
+      saved = next;
+      render();
+      if (list) {
+        const buttons = all('[data-save]', list);
+        (buttons[Math.min(index, buttons.length - 1)] || one('#none-saved a')).focus();
+      }
+      notify(removing ? 'Đã bỏ lưu mẫu' : 'Đã thêm vào mẫu đã lưu');
+    });
+    window.addEventListener('storage', event => {
+      if (event.key === key || event.key === null) sync();
+    });
+    window.addEventListener('pageshow', event => {
+      if (event.persisted) sync();
+    });
+    sync();
+  }
+
+  function enableVisitPreview(form) {
+    const client = one('#visit-client');
+    const phone = one('#visit-phone');
+    const day = one('#visit-day');
+    const studio = one('#visit-studio');
+    const preview = one('#visit-preview');
+    const items = Array.from(new Set((params.get('mau') || '').split(',')))
+      .map(id => byId.get(id)).filter(Boolean);
+    if (items.length) {
+      one('#visit-items').hidden = false;
+      one('#visit-selection').value = items.map(item => item.title + ' · ' + item.code).join(', ');
+    }
+    if (all('option', studio).some(option => option.value === params.get('studio'))) {
+      studio.value = params.get('studio');
+    }
+    function setToday() {
+      const now = new Date();
+      day.min = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    }
+    setToday();
+    day.addEventListener('focus', setToday);
+    form.addEventListener('input', () => {
+      client.setCustomValidity('');
+      phone.setCustomValidity('');
+      preview.hidden = true;
+    });
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      setToday();
+      client.setCustomValidity(client.value.trim() ? '' : 'Vui lòng nhập họ tên.');
+      const number = phone.value.replace(/\s/g, '');
+      phone.setCustomValidity(/^\+?\d{9,15}$/.test(number) ? '' : 'Vui lòng nhập từ 9 đến 15 chữ số.');
+      if (!form.reportValidity()) return;
+      const place = studio.value === '0' ? 'Chưa chọn showroom' : studio.selectedOptions[0].text;
+      const date = day.value ? day.value.split('-').reverse().join('/') : 'Chưa chọn ngày';
+      const lines = [client.value.trim() + ' · ' + phone.value.trim(), place, date];
+      if (items.length) lines.push('Mẫu quan tâm · ' + items.map(item => item.code).join(', '));
+      const message = one('#visit-message').value.trim();
+      if (message) lines.push(message);
+      one('#visit-summary').textContent = lines.join('\n');
+      preview.hidden = false;
+      preview.focus();
+    });
+    // The inputs have no submission names. Enable the preview only after attaching its handler.
+    one('[type=submit]', form).disabled = false;
+  }
+
+  enableNavigation();
+  if (one('#filter-form')) enableCatalogue(one('#filter-form'));
+  if (one('#search-status')) showSearch();
+  if (one('#visit-form')) enableVisitPreview(one('#visit-form'));
+  enableSavedProducts();
+})();
+

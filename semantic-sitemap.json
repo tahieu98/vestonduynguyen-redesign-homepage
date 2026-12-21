@@ -1,0 +1,1261 @@
+{
+  "@context": {
+    "@vocab": "https://schema.org/",
+    "dn": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/#vocab-"
+  },
+  "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/semantic-sitemap.json",
+  "@type": "Dataset",
+  "name": "Duy Nguyễn · Bản đồ nội dung",
+  "@graph": [
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/mac-dep/#entity",
+      "@type": "CollectionPage",
+      "name": "Mặc đẹp",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/mac-dep/",
+      "identifier": "category:29",
+      "dn:intent": "learn",
+      "about": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vest-nam/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/tin-tuc/#entity",
+      "@type": "CollectionPage",
+      "name": "Tin tức",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/tin-tuc/",
+      "identifier": "category:30",
+      "dn:intent": "visit",
+      "about": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/tuytsi-wool/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/mac-dep/suit-bespoke-la-gi-giai-ma-suc-hut-cua-bieu-tuong-thoi-trang-nam-cao-cap/#entity",
+      "@type": "BlogPosting",
+      "name": "Suit Bespoke là gì? Giải mã sức hút của biểu tượng thời trang nam cao cấp",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/mac-dep/suit-bespoke-la-gi-giai-ma-suc-hut-cua-bieu-tuong-thoi-trang-nam-cao-cap/",
+      "identifier": "post:43",
+      "dn:intent": "learn",
+      "isPartOf": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/mac-dep/#entity"
+        }
+      ],
+      "about": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vest-nam/#entity"
+        },
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vest-hai-hang-khuy-mau-caramel-bno1m14/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/mac-dep/cach-phoi-vest-chu-re-vay-co-dau-su-ket-hop-hoan-hao/#entity",
+      "@type": "BlogPosting",
+      "name": "Cách phối vest chú rể và váy cô dâu",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/mac-dep/cach-phoi-vest-chu-re-vay-co-dau-su-ket-hop-hoan-hao/",
+      "identifier": "post:44",
+      "dn:intent": "compare",
+      "isPartOf": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/mac-dep/#entity"
+        }
+      ],
+      "about": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vest-cuoi/#entity"
+        },
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vest-cuoi-den-cai-hoa-bst22dp6-0/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/mac-dep/chon-vest-cong-so/#entity",
+      "@type": "BlogPosting",
+      "name": "Chiếc vest đầu tiên cho ngày đi làm",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/mac-dep/chon-vest-cong-so/",
+      "identifier": "post:46",
+      "dn:intent": "compare",
+      "isPartOf": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/mac-dep/#entity"
+        }
+      ],
+      "about": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vest-nam/#entity"
+        },
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vest-xanh-than-co-ve-k-vc23m3-r01m82/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/mac-dep/linen-cho-ngay-he/#entity",
+      "@type": "BlogPosting",
+      "name": "Linen và những nếp gấp mùa hè",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/mac-dep/linen-cho-ngay-he/",
+      "identifier": "post:48",
+      "dn:intent": "learn",
+      "isPartOf": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/mac-dep/#entity"
+        }
+      ],
+      "about": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/linen/#entity"
+        },
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vai-wool-linen-blend-medici-mau-xanh-la-61021-01/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/mac-dep/chon-ve-ao-vest/#entity",
+      "@type": "BlogPosting",
+      "name": "Ve áo nói gì về phom vest?",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/mac-dep/chon-ve-ao-vest/",
+      "identifier": "post:50",
+      "dn:intent": "compare",
+      "isPartOf": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/mac-dep/#entity"
+        }
+      ],
+      "about": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vest-cuoi/#entity"
+        },
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/tuxedo-den-ve-sam-bst22vc5-0/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/mac-dep/cach-bao-quan-vest/#entity",
+      "@type": "BlogPosting",
+      "name": "Chăm sóc suit sau một ngày dài",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/mac-dep/cach-bao-quan-vest/",
+      "identifier": "post:52",
+      "dn:intent": "care",
+      "isPartOf": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/mac-dep/#entity"
+        }
+      ],
+      "about": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vest-nam/#entity"
+        },
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/bo-vest-xanh-co-dien-dn-012/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/tin-tuc/ghe-tham-showroom/#entity",
+      "@type": "BlogPosting",
+      "name": "Một buổi xem vải tại showroom Duy Nguyễn",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/tin-tuc/ghe-tham-showroom/",
+      "identifier": "post:53",
+      "dn:intent": "visit",
+      "isPartOf": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/tin-tuc/#entity"
+        }
+      ],
+      "about": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/tuytsi-wool/#entity"
+        },
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/wool-blend-iconic-132505-132505/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/tin-tuc/chuan-bi-buoi-thu/#entity",
+      "@type": "BlogPosting",
+      "name": "Mang gì đến buổi thử đồ?",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/tin-tuc/chuan-bi-buoi-thu/",
+      "identifier": "post:54",
+      "dn:intent": "visit",
+      "isPartOf": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/tin-tuc/#entity"
+        }
+      ],
+      "about": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/so-mi-nam/#entity"
+        },
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/so-mi-trang-co-tru-dn-022/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/so-mi-xanh-dam-nep-giau-khuy-dn-021/#entity",
+      "@type": "Product",
+      "name": "Sơ mi xanh đậm nẹp giấu khuy",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/so-mi-xanh-dam-nep-giau-khuy-dn-021/",
+      "identifier": "product:101",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/so-mi-nam/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/so-mi-trang-co-tru-dn-022/#entity",
+      "@type": "Product",
+      "name": "Sơ mi trắng cổ trụ",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/so-mi-trang-co-tru-dn-022/",
+      "identifier": "product:103",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/so-mi-nam/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/quan-au-xam-nhat-dn-023/#entity",
+      "@type": "Product",
+      "name": "Quần âu xám nhạt",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/quan-au-xam-nhat-dn-023/",
+      "identifier": "product:105",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/quan-nam/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/quan-au-nau-dat-dn-024/#entity",
+      "@type": "Product",
+      "name": "Quần âu nâu đất",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/quan-au-nau-dat-dn-024/",
+      "identifier": "product:107",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/quan-nam/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/quan-au-tim-man-dn-025/#entity",
+      "@type": "Product",
+      "name": "Quần âu tím mận",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/quan-au-tim-man-dn-025/",
+      "identifier": "product:109",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/quan-nam/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/quan-au-nau-ke-o-dn-026/#entity",
+      "@type": "Product",
+      "name": "Quần âu nâu kẻ ô",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/quan-au-nau-ke-o-dn-026/",
+      "identifier": "product:111",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/quan-nam/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/quan-au-be-ke-nho-dn-027/#entity",
+      "@type": "Product",
+      "name": "Quần âu be kẻ nhỏ",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/quan-au-be-ke-nho-dn-027/",
+      "identifier": "product:113",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/quan-nam/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/mang-to-kaki-mau-be-dn-028/#entity",
+      "@type": "Product",
+      "name": "Măng tô kaki màu be",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/mang-to-kaki-mau-be-dn-028/",
+      "identifier": "product:115",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/ao-khoac-ngoai/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/mang-to-da-ke-o-dn-029/#entity",
+      "@type": "Product",
+      "name": "Măng tô dạ kẻ ô",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/mang-to-da-ke-o-dn-029/",
+      "identifier": "product:117",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/ao-khoac-ngoai/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/mang-to-kaki-nau-cam-nhc43/#entity",
+      "@type": "Product",
+      "name": "Măng tô kaki nâu cam",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/mang-to-kaki-nau-cam-nhc43/",
+      "identifier": "product:119",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/ao-khoac-ngoai/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/mang-to-da-nau-ca-phe-dehq6/#entity",
+      "@type": "Product",
+      "name": "Măng tô dạ nâu cà phê",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/mang-to-da-nau-ca-phe-dehq6/",
+      "identifier": "product:121",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/ao-khoac-ngoai/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/mang-to-da-xanh-dehq4/#entity",
+      "@type": "Product",
+      "name": "Măng tô dạ xanh",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/mang-to-da-xanh-dehq4/",
+      "identifier": "product:123",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/ao-khoac-ngoai/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/polo-cotton-mau-cat-p8p1l11/#entity",
+      "@type": "Product",
+      "name": "Polo cotton màu cát",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/polo-cotton-mau-cat-p8p1l11/",
+      "identifier": "product:125",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/ao-polothun/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/polo-xanh-tim-than-p6p1l5/#entity",
+      "@type": "Product",
+      "name": "Polo xanh tím than",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/polo-xanh-tim-than-p6p1l5/",
+      "identifier": "product:127",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/ao-polothun/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/polo-trang-khoa-dong-p3p1l20/#entity",
+      "@type": "Product",
+      "name": "Polo trắng khóa đồng",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/polo-trang-khoa-dong-p3p1l20/",
+      "identifier": "product:129",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/ao-polothun/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/polo-cotton-do-p1p1l8/#entity",
+      "@type": "Product",
+      "name": "Polo cotton đỏ",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/polo-cotton-do-p1p1l8/",
+      "identifier": "product:131",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/ao-polothun/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/polo-cotton-trang-nga-p1p1l6/#entity",
+      "@type": "Product",
+      "name": "Polo cotton trắng ngà",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/polo-cotton-trang-nga-p1p1l6/",
+      "identifier": "product:133",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/ao-polothun/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/wool-blend-iconic-132505-132505/#entity",
+      "@type": "Product",
+      "name": "Wool blend ICONIC 132505",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/wool-blend-iconic-132505-132505/",
+      "identifier": "product:135",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/tuytsi-wool/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/wool-blend-iconic-132504-132504/#entity",
+      "@type": "Product",
+      "name": "Wool blend ICONIC 132504",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/wool-blend-iconic-132504-132504/",
+      "identifier": "product:137",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/tuytsi-wool/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/wool-blend-iconic-132503-132503/#entity",
+      "@type": "Product",
+      "name": "Wool blend ICONIC 132503",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/wool-blend-iconic-132503-132503/",
+      "identifier": "product:139",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/tuytsi-wool/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/wool-blend-iconic-132502-132502/#entity",
+      "@type": "Product",
+      "name": "Wool blend ICONIC 132502",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/wool-blend-iconic-132502-132502/",
+      "identifier": "product:141",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/tuytsi-wool/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/wool-blend-iconic-132501-132501/#entity",
+      "@type": "Product",
+      "name": "Wool blend ICONIC 132501",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/wool-blend-iconic-132501-132501/",
+      "identifier": "product:143",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/tuytsi-wool/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/wool-blend-iconic-132305-132305/#entity",
+      "@type": "Product",
+      "name": "Wool blend ICONIC 132305",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/wool-blend-iconic-132305-132305/",
+      "identifier": "product:145",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/tuytsi-wool/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/wool-blend-iconic-132304-132304/#entity",
+      "@type": "Product",
+      "name": "Wool blend ICONIC 132304",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/wool-blend-iconic-132304-132304/",
+      "identifier": "product:147",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/tuytsi-wool/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/wool-blend-iconic-132303-132303/#entity",
+      "@type": "Product",
+      "name": "Wool blend ICONIC 132303",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/wool-blend-iconic-132303-132303/",
+      "identifier": "product:149",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/tuytsi-wool/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/wool-blend-iconic-132302-132302/#entity",
+      "@type": "Product",
+      "name": "Wool blend ICONIC 132302",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/wool-blend-iconic-132302-132302/",
+      "identifier": "product:151",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/tuytsi-wool/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/wool-blend-iconic-132301-132301/#entity",
+      "@type": "Product",
+      "name": "Wool blend ICONIC 132301",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/wool-blend-iconic-132301-132301/",
+      "identifier": "product:153",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/tuytsi-wool/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/wool-blend-iconic-132204-132204/#entity",
+      "@type": "Product",
+      "name": "Wool blend ICONIC 132204",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/wool-blend-iconic-132204-132204/",
+      "identifier": "product:155",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/tuytsi-wool/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/wool-blend-iconic-132203-132203/#entity",
+      "@type": "Product",
+      "name": "Wool blend ICONIC 132203",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/wool-blend-iconic-132203-132203/",
+      "identifier": "product:157",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/tuytsi-wool/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vai-wool-linen-blend-medici-mau-xanh-la-61021-01/#entity",
+      "@type": "Product",
+      "name": "Vải Wool Linen Blend Medici màu xanh lá",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vai-wool-linen-blend-medici-mau-xanh-la-61021-01/",
+      "identifier": "product:159",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/linen/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vai-wool-linen-blend-medici-mau-xanh-duong-61020-01/#entity",
+      "@type": "Product",
+      "name": "Vải Wool Linen Blend Medici màu xanh dương",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vai-wool-linen-blend-medici-mau-xanh-duong-61020-01/",
+      "identifier": "product:161",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/linen/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vai-wool-linen-blend-medici-mau-trang-ke-caro-61019-01/#entity",
+      "@type": "Product",
+      "name": "Vải Wool Linen Blend Medici màu trắng kẻ caro",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vai-wool-linen-blend-medici-mau-trang-ke-caro-61019-01/",
+      "identifier": "product:163",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/linen/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vai-wool-linen-blend-medici-mau-xanh-61018-01/#entity",
+      "@type": "Product",
+      "name": "Vải Wool Linen Blend Medici màu xanh",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vai-wool-linen-blend-medici-mau-xanh-61018-01/",
+      "identifier": "product:165",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/linen/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vai-wool-linen-blend-medici-ke-caro-61017-01/#entity",
+      "@type": "Product",
+      "name": "Vải Wool Linen Blend Medici kẻ caro",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vai-wool-linen-blend-medici-ke-caro-61017-01/",
+      "identifier": "product:167",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/linen/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vai-soi-tre-thoang-mat-mau-xanh-sp30042/#entity",
+      "@type": "Product",
+      "name": "Vải sợi tre thoáng mát màu xanh",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vai-soi-tre-thoang-mat-mau-xanh-sp30042/",
+      "identifier": "product:169",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vai-so-mi/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vai-soi-tre-thoang-mat-mau-trang-sp30041/#entity",
+      "@type": "Product",
+      "name": "Vải sợi tre thoáng mát màu trắng",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vai-soi-tre-thoang-mat-mau-trang-sp30041/",
+      "identifier": "product:171",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vai-so-mi/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vai-soi-tre-thoang-mat-mau-den-sp30017/#entity",
+      "@type": "Product",
+      "name": "Vải sợi tre thoáng mát màu đen",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vai-soi-tre-thoang-mat-mau-den-sp30017/",
+      "identifier": "product:173",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vai-so-mi/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vai-soi-tre-thoang-mat-mau-xanh-den-sp30016/#entity",
+      "@type": "Product",
+      "name": "Vải sợi tre thoáng mát màu xanh đen",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vai-soi-tre-thoang-mat-mau-xanh-den-sp30016/",
+      "identifier": "product:175",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vai-so-mi/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vai-soi-tre-thoang-mat-mau-vang-sp30014/#entity",
+      "@type": "Product",
+      "name": "Vải sợi tre thoáng mát màu vàng",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vai-soi-tre-thoang-mat-mau-vang-sp30014/",
+      "identifier": "product:177",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vai-so-mi/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vai-denim-mau-den-dam-nhc32/#entity",
+      "@type": "Product",
+      "name": "Vải denim màu đen đậm",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vai-denim-mau-den-dam-nhc32/",
+      "identifier": "product:179",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/kaki-denim/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vai-denim-mau-den-nhc33/#entity",
+      "@type": "Product",
+      "name": "Vải denim màu đen",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vai-denim-mau-den-nhc33/",
+      "identifier": "product:181",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/kaki-denim/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vai-denim-mau-xanh-tim-than-nhc34/#entity",
+      "@type": "Product",
+      "name": "Vải denim màu xanh tím than",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vai-denim-mau-xanh-tim-than-nhc34/",
+      "identifier": "product:183",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/kaki-denim/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vai-denim-mau-xanh-jean-dn-nhc35/#entity",
+      "@type": "Product",
+      "name": "Vải denim màu xanh jean",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vai-denim-mau-xanh-jean-dn-nhc35/",
+      "identifier": "product:185",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/kaki-denim/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vai-denim-mau-xanh-anh-den-nhc37/#entity",
+      "@type": "Product",
+      "name": "Vải denim màu xanh ánh đen",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vai-denim-mau-xanh-anh-den-nhc37/",
+      "identifier": "product:187",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/kaki-denim/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vai-da-ep-mau-den-trang-xuong-ca-nhd71/#entity",
+      "@type": "Product",
+      "name": "Vải dạ ép màu đen trắng xương cá",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vai-da-ep-mau-den-trang-xuong-ca-nhd71/",
+      "identifier": "product:189",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/datweed/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vai-da-ep-mau-xam-xuong-ca-nhd70/#entity",
+      "@type": "Product",
+      "name": "Vải dạ ép màu xám xương cá",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vai-da-ep-mau-xam-xuong-ca-nhd70/",
+      "identifier": "product:191",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/datweed/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vai-da-ep-mau-den-xuong-ca-nhd69/#entity",
+      "@type": "Product",
+      "name": "Vải dạ ép màu đen xương cá",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vai-da-ep-mau-den-xuong-ca-nhd69/",
+      "identifier": "product:193",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/datweed/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vai-da-ep-mau-nau-xuong-ca-nhd68/#entity",
+      "@type": "Product",
+      "name": "Vải dạ ép màu nâu xương cá",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vai-da-ep-mau-nau-xuong-ca-nhd68/",
+      "identifier": "product:195",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/datweed/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vai-da-ep-mau-ghi-nhd67/#entity",
+      "@type": "Product",
+      "name": "Vải dạ ép màu ghi",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vai-da-ep-mau-ghi-nhd67/",
+      "identifier": "product:197",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/datweed/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vest-hai-hang-khuy-mau-caramel-bno1m14/#entity",
+      "@type": "Product",
+      "name": "Vest hai hàng khuy màu caramel",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vest-hai-hang-khuy-mau-caramel-bno1m14/",
+      "identifier": "product:61",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vest-nam/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vest-mot-hang-khuy-mau-be-lu1m7/#entity",
+      "@type": "Product",
+      "name": "Vest một hàng khuy màu be",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vest-mot-hang-khuy-mau-be-lu1m7/",
+      "identifier": "product:63",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vest-nam/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vest-xanh-navy-ke-o-cua-so-sp1m54/#entity",
+      "@type": "Product",
+      "name": "Vest xanh navy kẻ ô cửa sổ",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vest-xanh-navy-ke-o-cua-so-sp1m54/",
+      "identifier": "product:65",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vest-nam/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vest-xanh-dem-hai-hang-khuy-nhc35/#entity",
+      "@type": "Product",
+      "name": "Vest xanh đêm hai hàng khuy",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vest-xanh-dem-hai-hang-khuy-nhc35/",
+      "identifier": "product:67",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vest-nam/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vest-xam-da-hai-hang-khuy-nhth3/#entity",
+      "@type": "Product",
+      "name": "Vest xám đá hai hàng khuy",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vest-xam-da-hai-hang-khuy-nhth3/",
+      "identifier": "product:69",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vest-nam/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vest-xanh-lam-ke-o-vc23m3-r01m90/#entity",
+      "@type": "Product",
+      "name": "Vest xanh lam kẻ ô",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vest-xanh-lam-ke-o-vc23m3-r01m90/",
+      "identifier": "product:71",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vest-nam/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vest-xanh-cham-ke-chim-vc23m3-r01m67/#entity",
+      "@type": "Product",
+      "name": "Vest xanh chàm kẻ chìm",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vest-xanh-cham-ke-chim-vc23m3-r01m67/",
+      "identifier": "product:73",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vest-nam/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vest-xanh-than-co-ve-k-vc23m3-r01m82/#entity",
+      "@type": "Product",
+      "name": "Vest xanh than cổ ve K",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vest-xanh-than-co-ve-k-vc23m3-r01m82/",
+      "identifier": "product:75",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vest-nam/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vest-xanh-cobalt-vc23m3-r01m73/#entity",
+      "@type": "Product",
+      "name": "Vest xanh cobalt",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vest-xanh-cobalt-vc23m3-r01m73/",
+      "identifier": "product:77",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vest-nam/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vest-xam-nhat-ke-soc-dn-vc23m3-r01m82/#entity",
+      "@type": "Product",
+      "name": "Vest xám nhạt kẻ sọc",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vest-xam-nhat-ke-soc-dn-vc23m3-r01m82/",
+      "identifier": "product:79",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vest-nam/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/bo-vest-den-co-dien-dn-011/#entity",
+      "@type": "Product",
+      "name": "Bộ vest đen cổ điển",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/bo-vest-den-co-dien-dn-011/",
+      "identifier": "product:81",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vest-nam/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/bo-vest-xanh-co-dien-dn-012/#entity",
+      "@type": "Product",
+      "name": "Bộ vest xanh cổ điển",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/bo-vest-xanh-co-dien-dn-012/",
+      "identifier": "product:83",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vest-nam/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vest-cuoi-den-cai-hoa-bst22dp6-0/#entity",
+      "@type": "Product",
+      "name": "Vest cưới đen cài hoa",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vest-cuoi-den-cai-hoa-bst22dp6-0/",
+      "identifier": "product:85",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vest-cuoi/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/tuxedo-den-ve-sam-bst22vc5-0/#entity",
+      "@type": "Product",
+      "name": "Tuxedo đen ve sam",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/tuxedo-den-ve-sam-bst22vc5-0/",
+      "identifier": "product:87",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vest-cuoi/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/tuxedo-den-ve-nhon-bst22vc2-5/#entity",
+      "@type": "Product",
+      "name": "Tuxedo đen ve nhọn",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/tuxedo-den-ve-nhon-bst22vc2-5/",
+      "identifier": "product:89",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vest-cuoi/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vest-cuoi-den-cai-khan-tui-bst22vc3-0/#entity",
+      "@type": "Product",
+      "name": "Vest cưới đen cài khăn túi",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vest-cuoi-den-cai-khan-tui-bst22vc3-0/",
+      "identifier": "product:91",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vest-cuoi/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/tuxedo-trang-phoi-ve-den-bst22vc1-0/#entity",
+      "@type": "Product",
+      "name": "Tuxedo trắng phối ve đen",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/tuxedo-trang-phoi-ve-den-bst22vc1-0/",
+      "identifier": "product:93",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vest-cuoi/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/so-mi-xanh-nhat-nep-giau-khuy-dn-018/#entity",
+      "@type": "Product",
+      "name": "Sơ mi xanh nhạt nẹp giấu khuy",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/so-mi-xanh-nhat-nep-giau-khuy-dn-018/",
+      "identifier": "product:95",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/so-mi-nam/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/so-mi-xanh-soi-tre-dn-019/#entity",
+      "@type": "Product",
+      "name": "Sơ mi xanh sợi tre",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/so-mi-xanh-soi-tre-dn-019/",
+      "identifier": "product:97",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/so-mi-nam/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/so-mi-den-dai-tay-dn-020/#entity",
+      "@type": "Product",
+      "name": "Sơ mi đen dài tay",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/so-mi-den-dai-tay-dn-020/",
+      "identifier": "product:99",
+      "dn:intent": "shop",
+      "category": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/so-mi-nam/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/san-pham-may-do/#entity",
+      "@type": "CollectionPage",
+      "name": "Sản phẩm may đo",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/san-pham-may-do/",
+      "identifier": "product_cat:16",
+      "dn:intent": "compare"
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vai-phu-kien-vai/#entity",
+      "@type": "CollectionPage",
+      "name": "Vải & phụ kiện vải",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vai-phu-kien-vai/",
+      "identifier": "product_cat:17",
+      "dn:intent": "compare"
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vest-nam/#entity",
+      "@type": "CollectionPage",
+      "name": "Vest nam",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vest-nam/",
+      "identifier": "product_cat:18",
+      "dn:intent": "compare",
+      "isPartOf": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/san-pham-may-do/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vest-cuoi/#entity",
+      "@type": "CollectionPage",
+      "name": "Vest cưới",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vest-cuoi/",
+      "identifier": "product_cat:19",
+      "dn:intent": "compare",
+      "isPartOf": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/san-pham-may-do/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/so-mi-nam/#entity",
+      "@type": "CollectionPage",
+      "name": "Sơ mi nam",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/so-mi-nam/",
+      "identifier": "product_cat:20",
+      "dn:intent": "compare",
+      "isPartOf": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/san-pham-may-do/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/quan-nam/#entity",
+      "@type": "CollectionPage",
+      "name": "Quần âu nam",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/quan-nam/",
+      "identifier": "product_cat:21",
+      "dn:intent": "compare",
+      "isPartOf": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/san-pham-may-do/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/ao-khoac-ngoai/#entity",
+      "@type": "CollectionPage",
+      "name": "Áo khoác ngoài",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/ao-khoac-ngoai/",
+      "identifier": "product_cat:22",
+      "dn:intent": "compare",
+      "isPartOf": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/san-pham-may-do/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/ao-polothun/#entity",
+      "@type": "CollectionPage",
+      "name": "Polo & áo thun",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/ao-polothun/",
+      "identifier": "product_cat:23",
+      "dn:intent": "compare",
+      "isPartOf": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/san-pham-may-do/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/tuytsi-wool/#entity",
+      "@type": "CollectionPage",
+      "name": "Tuytsi / Wool",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/tuytsi-wool/",
+      "identifier": "product_cat:24",
+      "dn:intent": "compare",
+      "isPartOf": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vai-phu-kien-vai/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/linen/#entity",
+      "@type": "CollectionPage",
+      "name": "Linen",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/linen/",
+      "identifier": "product_cat:25",
+      "dn:intent": "compare",
+      "isPartOf": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vai-phu-kien-vai/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vai-so-mi/#entity",
+      "@type": "CollectionPage",
+      "name": "Vải sơ mi",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vai-so-mi/",
+      "identifier": "product_cat:26",
+      "dn:intent": "compare",
+      "isPartOf": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vai-phu-kien-vai/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/kaki-denim/#entity",
+      "@type": "CollectionPage",
+      "name": "Kaki / Denim",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/kaki-denim/",
+      "identifier": "product_cat:27",
+      "dn:intent": "compare",
+      "isPartOf": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vai-phu-kien-vai/#entity"
+        }
+      ]
+    },
+    {
+      "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/datweed/#entity",
+      "@type": "CollectionPage",
+      "name": "Dạ / Tweed",
+      "url": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/datweed/",
+      "identifier": "product_cat:28",
+      "dn:intent": "compare",
+      "isPartOf": [
+        {
+          "@id": "https://tahieu98.github.io/vestonduynguyen-redesign-homepage/vai-phu-kien-vai/#entity"
+        }
+      ]
+    }
+  ]
+}
