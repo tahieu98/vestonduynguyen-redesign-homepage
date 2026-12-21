@@ -1,5 +1,13 @@
 # Duy Nguyễn / Dunnio Tailor — proposed homepage
 
+## WordPress demo for Windows
+
+Open Laragon, click **Start All**, and choose **www → vestonduynguyen-redesign-web-local** or [open the WordPress site](http://vestonduynguyen-redesign-web-local.test/). See the [Windows guide](WORDPRESS.md) for admin access, editing and recovery.
+
+Open the [WordPress section editor](http://vestonduynguyen-redesign-web-local.test/wp-admin/admin.php?page=dn-layout-editor&object=12) or the [content graph dashboard](http://vestonduynguyen-redesign-web-local.test/wp-admin/admin.php?page=dn-discovery). Start with the [development and editorial guides](docs/README.md) for the local worktree, file map, SEO and tests.
+
+## Original standalone prototype
+
 An independent, Vietnamese-first homepage prototype using standard HTML, CSS and vanilla JavaScript. It pairs original customer, fabric and showroom photography with seven AI-generated concept images for the campaign, lookbook and cutting table.
 
 ## Run

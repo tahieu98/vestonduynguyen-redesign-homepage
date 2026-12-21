@@ -1,0 +1,12 @@
+/.dunnio-local/
+/wordpress/*
+!/wordpress/wp-content/
+/wordpress/wp-content/*
+!/wordpress/wp-content/themes/
+!/wordpress/wp-content/plugins/
+/wordpress/wp-content/themes/*
+!/wordpress/wp-content/themes/dunnio/
+/wordpress/wp-content/themes/dunnio/assets/
+/wordpress/wp-content/plugins/*
+!/wordpress/wp-content/plugins/dunnio-studio/
+/tools/__pycache__/

@@ -1,0 +1,248 @@
+{
+  "features": [
+    {
+      "id": "shell",
+      "ui": "Header, menu, footer, mobile",
+      "cms": "Appearance → Menus, Pages",
+      "data": "primary, footer theo bốn nhóm, kênh liên hệ và biểu tượng mạng xã hội, link chính sách đã xuất bản, nút theo màu nền, tìm kiếm",
+      "files": [
+        "wordpress/wp-content/themes/dunnio/header.php",
+        "wordpress/wp-content/themes/dunnio/footer.php",
+        "wordpress/wp-content/themes/dunnio/functions.php",
+        "wordpress/wp-content/themes/dunnio/symbols.php",
+        "wordpress/wp-content/themes/dunnio/base.css",
+        "wordpress/wp-content/themes/dunnio/studio.css",
+        "wordpress/wp-content/themes/dunnio/studio.js"
+      ],
+      "check": "tools/check.py"
+    },
+    {
+      "id": "editor",
+      "ui": "Dashboard → Bố cục trang chủ, Bố cục trong danh sách",
+      "cms": "Trang, bài, sản phẩm, term",
+      "data": "_dn_layout, _dn_topics, nonce, quyền, ngày giờ và Media Library",
+      "files": [
+        "wordpress/wp-content/plugins/dunnio-studio/layout-screen.php",
+        "wordpress/wp-content/plugins/dunnio-studio/sections.php",
+        "wordpress/wp-content/plugins/dunnio-studio/editor.js",
+        "wordpress/wp-content/plugins/dunnio-studio/editor.css",
+        "wordpress/wp-content/plugins/dunnio-studio/defaults.php"
+      ],
+      "check": "tools/check-cms.php"
+    },
+    {
+      "id": "campaign",
+      "ui": "/ banner, bộ sưu tập, quy trình, vải, video, thư viện ảnh",
+      "cms": "Trang chủ ID 12",
+      "data": "dn_public_rows, hẹn lịch, vòng lặp 6,5 giây, nút dừng/phát, giảm chuyển động",
+      "files": [
+        "wordpress/wp-content/themes/dunnio/front-page.php",
+        "wordpress/wp-content/themes/dunnio/home-section.php",
+        "wordpress/wp-content/themes/dunnio/content-sections.php",
+        "wordpress/wp-content/themes/dunnio/home.js",
+        "wordpress/wp-content/themes/dunnio/base.css",
+        "wordpress/wp-content/themes/dunnio/studio.css",
+        "wordpress/wp-content/plugins/dunnio-studio/defaults.php"
+      ],
+      "check": "tools/check.py"
+    },
+    {
+      "id": "landing",
+      "ui": "/bo-suu-tap/, dịch vụ, chính sách, trang mới",
+      "cms": "Pages → Bố cục và nội dung",
+      "data": "_dn_layout, ảnh đại diện, khối mặc định theo slug",
+      "files": [
+        "wordpress/wp-content/themes/dunnio/page.php",
+        "wordpress/wp-content/themes/dunnio/content-sections.php",
+        "wordpress/wp-content/plugins/dunnio-studio/defaults.php",
+        "tools/prepare-editor.php"
+      ],
+      "check": "tools/check-cms.php"
+    },
+    {
+      "id": "catalog",
+      "ui": "/san-pham-may-do/, /vest-nam/, /tuytsi-wool/",
+      "cms": "Products → Categories, Pages cho hai trang gốc",
+      "data": "product_cat, thumbnail_id, lọc màu, danh sách công khai",
+      "files": [
+        "wordpress/wp-content/themes/dunnio/catalog.php",
+        "wordpress/wp-content/themes/dunnio/functions.php",
+        "wordpress/wp-content/themes/dunnio/studio.js",
+        "wordpress/wp-content/plugins/dunnio-studio/seo.php",
+        "wordpress/wp-content/plugins/dunnio-studio/routes.php"
+      ],
+      "check": "tools/check-discovery.py"
+    },
+    {
+      "id": "product",
+      "ui": "/vest-hai-hang-khuy-mau-caramel-bno1m14/",
+      "cms": "Products → Edit, Bố cục",
+      "data": "WooCommerce SKU, Màu sắc, ảnh, giá, danh mục chính",
+      "files": [
+        "wordpress/wp-content/themes/dunnio/single-product.php",
+        "wordpress/wp-content/themes/dunnio/functions.php",
+        "wordpress/wp-content/plugins/dunnio-studio/dunnio-studio.php",
+        "wordpress/wp-content/plugins/dunnio-studio/routes.php"
+      ],
+      "check": "tools/check.py"
+    },
+    {
+      "id": "journal",
+      "ui": "/mac-dep/, /tin-tuc/, bài chi tiết",
+      "cms": "Posts → Categories và Posts",
+      "data": "category, H2, mục lục, bài nổi bật, liên kết sản phẩm",
+      "files": [
+        "wordpress/wp-content/themes/dunnio/category.php",
+        "wordpress/wp-content/themes/dunnio/single.php",
+        "wordpress/wp-content/themes/dunnio/studio.js",
+        "wordpress/wp-content/plugins/dunnio-studio/graph.php"
+      ],
+      "check": "tools/check.py"
+    },
+    {
+      "id": "search",
+      "ui": "/?s=132505 và /da-luu/",
+      "cms": "Products, Posts, Pages",
+      "data": "_sku, localStorage dunnio.saved, danh sách ID",
+      "files": [
+        "wordpress/wp-content/themes/dunnio/search.php",
+        "wordpress/wp-content/themes/dunnio/page.php",
+        "wordpress/wp-content/themes/dunnio/studio.js",
+        "wordpress/wp-content/themes/dunnio/functions.php"
+      ],
+      "check": "tools/check.py"
+    },
+    {
+      "id": "booking",
+      "ui": "/dat-lich/",
+      "cms": "Lịch tư vấn",
+      "data": "dn_visit private, nonce dn_visit, kiểm tra form",
+      "files": [
+        "wordpress/wp-content/themes/dunnio/visit.php",
+        "wordpress/wp-content/themes/dunnio/studio.js",
+        "wordpress/wp-content/plugins/dunnio-studio/dunnio-studio.php"
+      ],
+      "check": "tools/check.py"
+    },
+    {
+      "id": "locations",
+      "ui": "/he-thong-cua-hang/, /khach-hang-danh-gia/",
+      "cms": "Showroom, Đánh giá khách hàng",
+      "data": "dn_studio, dn_review, menu_order, ảnh, trích dẫn, đặt lịch theo showroom và Google Maps",
+      "files": [
+        "wordpress/wp-content/themes/dunnio/studios.php",
+        "wordpress/wp-content/themes/dunnio/page.php",
+        "wordpress/wp-content/themes/dunnio/home-section.php",
+        "wordpress/wp-content/themes/dunnio/home.js",
+        "wordpress/wp-content/themes/dunnio/studio.css",
+        "wordpress/wp-content/plugins/dunnio-studio/dunnio-studio.php"
+      ],
+      "check": "tools/check.py"
+    },
+    {
+      "id": "urls",
+      "ui": "Đường dẫn cũ, URL chuẩn và breadcrumb",
+      "cms": "Sửa slug, danh mục cha, danh mục chính",
+      "data": "dn_routes, dn_primary_term, dn_trail",
+      "files": [
+        "wordpress/wp-content/plugins/dunnio-studio/routes.php",
+        "wordpress/wp-content/plugins/dunnio-studio/seo.php",
+        "wordpress/wp-content/themes/dunnio/functions.php"
+      ],
+      "check": "tools/check-discovery.py"
+    },
+    {
+      "id": "structured",
+      "ui": "/wp-sitemap.xml, /sitemap.xml, mã nguồn HTML",
+      "cms": "CMS của từng đối tượng",
+      "data": "WebSite, WebPage, Organization, Product, BlogPosting, ItemList, BreadcrumbList",
+      "files": [
+        "wordpress/wp-content/plugins/dunnio-studio/seo.php",
+        "wordpress/wp-content/plugins/dunnio-studio/routes.php"
+      ],
+      "check": "tools/check-discovery.py"
+    },
+    {
+      "id": "semantic",
+      "ui": "/semantic-sitemap.json và Khám phá thêm",
+      "cms": "Dashboard → Bản đồ nội dung, Bố cục → SEO",
+      "data": "_dn_topics, dn_embedding_snapshot, topics.sqlite3",
+      "files": [
+        "wordpress/wp-content/plugins/dunnio-studio/graph.php",
+        "wordpress/wp-content/plugins/dunnio-studio/index-screen.php",
+        "wordpress/wp-content/themes/dunnio/content-sections.php",
+        "tools/semantic.py",
+        "tools/download_model.py",
+        "tools/wordpress-cli.php"
+      ],
+      "check": "tools/check-discovery.py"
+    },
+    {
+      "id": "operations",
+      "ui": "Laragon www và kiểm tra local",
+      "cms": "Cấu hình Windows",
+      "data": "Junction, Apache, MySQL, bản sao lưu",
+      "files": [
+        "WORDPRESS.md",
+        "tools/laragon.py",
+        "tools/docs-index.py"
+      ],
+      "check": "tools/docs-index.py"
+    }
+  ],
+  "sha256_lf": {
+    "WORDPRESS.md": "ab4a8cc33a67f64c0c41bfbd1f1e3286eb6b10f5027510585f02aa3e99c57619",
+    "docs/README.md": "5b265fccacf1841f097ee39b09f464266541a69eb844e04b88b12551301bb033",
+    "docs/acceptance-status.md": "fc751b6d53b86f8ce8d2b3c35d65ee76df6e574ace31c82efad279aa32a8c97b",
+    "docs/architecture-and-content-map.md": "c1970a18cae0e26e269a7a4a491bce341947ba79153f938bb5aa815fe509b5e9",
+    "docs/change-history.md": "c2a526a04ad60879b84c1b25ed2a921e6f8380caa9aae3c58f3223bcd550dd64",
+    "docs/editor-guide.md": "d166354d46bcc4102af6ec821408a480819f8177b05fd365218fbe5c0145c1ca",
+    "docs/handoff-checklist.md": "d6a697658b77e66564c3c5bc208360e5437057cc2628e29b9157570a0e8bc248",
+    "docs/page-code-map.md": "3f71803fc844e3acac3f79bb6e756a0952cbdb62c217d0e8aa0c91ee26f54aa5",
+    "docs/repository-layout.md": "7e5eba124c9f66f44cf58a3d0ce909f4ef1cde8d017853ed1bd19efb954cbf33",
+    "docs/routing.md": "ea747c0387b8d351fa30fa3812228a0061797033325db9594f1e00c329c0c3f6",
+    "docs/seo-knowledge-graph.md": "1fcb9a023d259ec2971539081fcd107dcade78b54f6b9410efa2239a2994e01a",
+    "docs/source-reference-index.md": "983ae3d052b47382319aa403c9c6dd6fee30fc105c748ce9ee0bdb01d92f2767",
+    "tools/check-cms.php": "4b71f8a03e6785fc5e095bbf84c38c64667ab6e54cf97e0f288a1224e68bd9e4",
+    "tools/check-discovery.py": "f8791dc4a7774486a3d3d89bc2301eac0c8ae4f95cab2ebfcb363b0b2783d373",
+    "tools/check.py": "fd7c6c3dbbf5b0743cfbb164129680d726c49029033d43f9463d27299153894a",
+    "tools/docs-index.py": "082dd2710c14a4218f4f6991e597ef2ea5e80593fc7cd93ef98fc33ad51913cb",
+    "tools/download_model.py": "82683d6ae21aed3dd3d67cd54c30b427cafce5c4564d727499551976adfb05b4",
+    "tools/laragon.py": "ce73a50293d8211b8b2c0c3b8f0f0a8f296485b16b9490df2a1f4c1b691ebf44",
+    "tools/prepare-editor.php": "3d8184dee68fdde6e0bc7d20d9b9cfd6b4910f55abde542cc17b06c6fa2aff05",
+    "tools/semantic.py": "5208d8e7d787692ee9840a47a298297b6d7d257743316acb598f101d7ded7873",
+    "tools/wordpress-cli.php": "a6137a7e9a26eca5fed572766f04f18c4fcfbba6656c9f6dfb342ae7ccb61da5",
+    "wordpress/wp-content/plugins/dunnio-studio/defaults.php": "85d83475d6ab8e37481d48476156c2aa57d6f804b2fcc37f69ba92a99a5c8af5",
+    "wordpress/wp-content/plugins/dunnio-studio/dunnio-studio.php": "ee00f5a40a3415d72a8e98ac4b38d2327f9eef2bddcc4d9c65112b111e3db3c9",
+    "wordpress/wp-content/plugins/dunnio-studio/editor.css": "e2d8eec6cfa53a8426ef3f35993603f47cae4ea9507dfef8d4e4a352c9834e40",
+    "wordpress/wp-content/plugins/dunnio-studio/editor.js": "d50958b7be200ac1ae1da75e8301292d43981a3ddce5f06faf388118ef8b6aa4",
+    "wordpress/wp-content/plugins/dunnio-studio/graph.php": "ef79f22606e6cb7876dd7ddb8c8fbe4abee89a6c513f4bc14aac4fa5db10494e",
+    "wordpress/wp-content/plugins/dunnio-studio/index-screen.php": "3ca835171ac58af0026b6fdb6ced676f384bdafdc1abfc0a5644da883b68a0e2",
+    "wordpress/wp-content/plugins/dunnio-studio/layout-screen.php": "bb487801cb2619ca85ac8a2a6211a819a44ecc85768c2431b642f29b42f0a790",
+    "wordpress/wp-content/plugins/dunnio-studio/routes.php": "b7915f1a41aa65b7fa90f3e100dc5401918a0afaf0fc5bf6022e1929833ae709",
+    "wordpress/wp-content/plugins/dunnio-studio/sections.php": "a984b2ac06da6a115a02e50000073c693c404271678a674444109c66be73f451",
+    "wordpress/wp-content/plugins/dunnio-studio/seo.php": "8b024bcfd4508076f662b89600f7859823126edaad6aa266003b1b97c5732eea",
+    "wordpress/wp-content/themes/dunnio/404.php": "cf40e8a9adf2a2b4e865b82b6ba55a59e4b9b20151f8dba589795b6b24fd4c90",
+    "wordpress/wp-content/themes/dunnio/base.css": "b93178dcb32faf1aa7c72afb7aa59a55590476446fd6dc218aa9ba0c4aa73305",
+    "wordpress/wp-content/themes/dunnio/catalog.php": "a3f264c179b5d9ac88e35e2e8695b882d4433b61d25829b964d5ef1a9f378145",
+    "wordpress/wp-content/themes/dunnio/category.php": "204c9ec477febaa1589fa3e9a06a715bba4d63fc2263721f8998dd284f372492",
+    "wordpress/wp-content/themes/dunnio/content-sections.php": "9fcc7cf97a2f5332438cbd7d675c7261187cd1cd4e4376cb3dfa735679946b32",
+    "wordpress/wp-content/themes/dunnio/footer.php": "657634a9c2b712e26e6c98a478467aebc0c604de1ef6d9a23e5c97b30321d562",
+    "wordpress/wp-content/themes/dunnio/front-page.php": "ee3839e7a6740dddf39adff31a1286b22b360ce2aa82a8b72b3c009758db70bd",
+    "wordpress/wp-content/themes/dunnio/functions.php": "8129a3a5732b5a33c7940986f2b0f847feaecd34f09d15cf8ccdb4b17976949f",
+    "wordpress/wp-content/themes/dunnio/header.php": "b55250caae9eaa3fc9922e76340c5256b52692fb8cd97de391f7ea8a083f9f4d",
+    "wordpress/wp-content/themes/dunnio/home-section.php": "d291fcd4e4b61cc5c4fee888fa751d809d77d18cda98efc82126889ef0717580",
+    "wordpress/wp-content/themes/dunnio/home.js": "9bcf37f20dc2bb6de70a44a257ba42f512c48e80b943ea07291208140b2ab98f",
+    "wordpress/wp-content/themes/dunnio/index.php": "68e8639771d4a3db73e8fe1670698d96ad4c5c19aefddb83ccd7774c0bb2f62f",
+    "wordpress/wp-content/themes/dunnio/page.php": "a68aafed909b685a2d426ef312c4343cd497cc55631ba0dd8d92ab401305adae",
+    "wordpress/wp-content/themes/dunnio/search.php": "d2e55dd52c096a9f207ce77d934918b9410184ff2ad69d29faddd1e810368882",
+    "wordpress/wp-content/themes/dunnio/single-product.php": "b8d3058a4ef9c7195a00d3c8c2ef452719783ea6bca3b6d2a4396bdba07d9bfe",
+    "wordpress/wp-content/themes/dunnio/single.php": "a44017a1974560660c7aeff9442e59cf69353d89dab0dd4461cad8303bcf77d1",
+    "wordpress/wp-content/themes/dunnio/studio.css": "3e622d6573689d4f0a95f994aa0093dc75ba36c2831686ca598ce536966383d9",
+    "wordpress/wp-content/themes/dunnio/studio.js": "7cec12add3ad60a28af284edbaf376851f7c8365760aaf12e5f99fe7af4f48ac",
+    "wordpress/wp-content/themes/dunnio/studios.php": "dfdcca634f091b9acc949869b5f23a81eb3dac6230b3c117f3d17a92699c590f",
+    "wordpress/wp-content/themes/dunnio/style.css": "fe223c4fb41bd10c1ba624424aeb5cd7ef960edde603e5ddc0920b8cba52658f",
+    "wordpress/wp-content/themes/dunnio/symbols.php": "dc721d0331eb07b9bad2ead7e38f5f7676ce321356b48e6537e02175b03988b3",
+    "wordpress/wp-content/themes/dunnio/visit.php": "5560c7c8cadf4344858a3dd4fd38e009b26437f6d88d4b93e622aa057ef80e4e"
+  }
+}
